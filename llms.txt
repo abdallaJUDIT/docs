@@ -45,7 +45,6 @@
 - POST /tracking/{tracking_id}/pause — Pausar
 - POST /tracking/{tracking_id}/resume — Retomar
 - GET /tracked-item — Listar itens
-- GET /tracked-item-count — Contar itens
 - GET /tracked-item/{tracked_item_id} — Buscar item
 
 ### lawsuits.production.judit.io
