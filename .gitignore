@@ -37,7 +37,7 @@ dist/
 
 # Editors
 *.idea
-.idea
+.idea/
 .idea/*
 *.iml
 *.xml

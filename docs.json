@@ -70,7 +70,7 @@
                 "group": "Consultas Síncronas",
                 "pages": [
                   "cache-judit/hotstorage",
-                  "cache-judit/on-demand",
+                  "cache-judit/sync",
                   "cache-judit/count",
                   "cache-judit/cache-grouped"
                 ]
@@ -146,22 +146,26 @@
                 "pages": [
                   "api-reference/endpoint/requests/create",
                   "api-reference/endpoint/requests/find-one",
-                  "api-reference/endpoint/requests/find-many"
+                  "api-reference/endpoint/requests/find-many",
+                  "api-reference/endpoint/requests/delete"
                 ]
               },
               {
                 "group": "Responses · Resultados das Consultas",
                 "pages": [
                   "api-reference/endpoint/responses/find-one",
-                  "api-reference/endpoint/responses/find-many"
+                  "api-reference/endpoint/responses/find-many",
+                  "api-reference/endpoint/responses/find-by-origin"
                 ]
               },
               {
                 "group": "Tracking · Monitoramento",
                 "pages": [
                   "api-reference/endpoint/tracking/create",
+                  "api-reference/endpoint/tracking/bulk-create",
                   "api-reference/endpoint/tracking/find-many",
                   "api-reference/endpoint/tracking/find-one",
+                  "api-reference/endpoint/tracking/update",
                   "api-reference/endpoint/tracking/pause",
                   "api-reference/endpoint/tracking/resume",
                   "api-reference/endpoint/tracking/delete"
@@ -187,6 +191,14 @@
                   "api-reference/endpoint/attachments/attachment-access",
                   "api-reference/endpoint/attachments/attachment-consolidated",
                   "api-reference/endpoint/attachments/attachment-access-warrant"
+                ]
+              },
+              {
+                "group": "Transferência de Arquivos",
+                "pages": [
+                  "api-reference/endpoint/file-transfer/find-many",
+                  "api-reference/endpoint/file-transfer/find-one",
+                  "api-reference/endpoint/file-transfer/update"
                 ]
               },
               {
@@ -276,7 +288,7 @@
                 "group": "Synchronous Requests",
                 "pages": [
                   "en/cache-judit/hotstorage",
-                  "en/cache-judit/on-demand",
+                  "en/cache-judit/sync",
                   "en/cache-judit/count",
                   "en/cache-judit/cache-grouped"
                 ]
@@ -352,22 +364,26 @@
                 "pages": [
                   "en/api-reference/endpoint/requests/create",
                   "en/api-reference/endpoint/requests/find-one",
-                  "en/api-reference/endpoint/requests/find-many"
+                  "en/api-reference/endpoint/requests/find-many",
+                  "en/api-reference/endpoint/requests/delete"
                 ]
               },
               {
                 "group": "Responses · Query Results",
                 "pages": [
                   "en/api-reference/endpoint/responses/find-one",
-                  "en/api-reference/endpoint/responses/find-many"
+                  "en/api-reference/endpoint/responses/find-many",
+                  "en/api-reference/endpoint/responses/find-by-origin"
                 ]
               },
               {
                 "group": "Tracking · Monitoring",
                 "pages": [
                   "en/api-reference/endpoint/tracking/create",
+                  "en/api-reference/endpoint/tracking/bulk-create",
                   "en/api-reference/endpoint/tracking/find-many",
                   "en/api-reference/endpoint/tracking/find-one",
+                  "en/api-reference/endpoint/tracking/update",
                   "en/api-reference/endpoint/tracking/pause",
                   "en/api-reference/endpoint/tracking/resume",
                   "en/api-reference/endpoint/tracking/delete"
@@ -393,6 +409,14 @@
                   "en/api-reference/endpoint/attachments/attachment-access",
                   "en/api-reference/endpoint/attachments/attachment-consolidated",
                   "en/api-reference/endpoint/attachments/attachment-access-warrant"
+                ]
+              },
+              {
+                "group": "File Transfer",
+                "pages": [
+                  "en/api-reference/endpoint/file-transfer/find-many",
+                  "en/api-reference/endpoint/file-transfer/find-one",
+                  "en/api-reference/endpoint/file-transfer/update"
                 ]
               },
               {

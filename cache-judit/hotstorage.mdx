@@ -20,7 +20,7 @@ A **Consulta Síncrona ao Hot Storage** retorna, em milissegundos, todos os proc
 <Warning>
 **Buscando por número de processo (CNJ)?**
 
-Esta rota é recomendada para descoberta por **CPF, CNPJ, OAB ou Nome**. Para consultas por **número de processo (CNJ)**, o dado no datalake pode estar desatualizado — ou o processo pode nem existir ainda em nossa base. Nesse caso, use a [Consulta Processual Síncrona](/cache-judit/on-demand): no mesmo `POST /lawsuits`, ela verifica se o dado do datalake está desatualizado e, se estiver, atualiza no tribunal. Fora esse caso, quando você precisa do dado direto do tribunal, use a [Busca Processual Assíncrona](/requests/requests) (`POST /requests`).
+Esta rota é recomendada para descoberta por **CPF, CNPJ, OAB ou Nome**. Para consultas por **número de processo (CNJ)**, o dado no datalake pode estar desatualizado — ou o processo pode nem existir ainda em nossa base. Nesse caso, use a [Consulta Processual Síncrona](/cache-judit/sync): no mesmo `POST /lawsuits`, ela verifica se o dado do datalake está desatualizado e, se estiver, atualiza no tribunal. Fora esse caso, quando você precisa do dado direto do tribunal, use a [Busca Processual Assíncrona](/requests/requests) (`POST /requests`).
 </Warning>
 
 ## Síncrono vs. assíncrono — qual escolher?
@@ -393,7 +393,7 @@ A resposta dessa requisição será um objeto JSON com os dados retornados:
 
 ## Próximos passos
 
-- Para **consultar um processo específico por CNJ** com garantia de atualização: [Consulta On-Demand](/cache-judit/on-demand).
+- Para **consultar um processo específico por CNJ** com garantia de atualização: [Consulta On-Demand](/cache-judit/sync).
 - Para **listar e filtrar** com mais profundidade (filtros avançados, polo, classes): [Consulta Histórica por documento](/requests/request-document).
 - Para **agregação** (contagens por tribunal/área/fase): [Consulta Agrupada](/cache-judit/cache-grouped).
 - Para forçar **leitura em tempo real** no tribunal: [Consulta Assíncrona](/requests/requests).

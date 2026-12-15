@@ -75,12 +75,6 @@ A route that does not exist (mistyped URL) returns `404` with a plain-text body 
 }
 ```
 
-### Permission (`403`)
-
-| `error.data` | When it happens | How to fix |
-| :--- | :--- | :--- |
-| `UNAUTHORIZED_TO_ACCESS_THIS_TRACKED_ITEM` | `GET /tracked-item` called without the `tracking_id` filter. | Send the tracking's `tracking_id`. |
-
 ### Resource not found (`404`)
 
 | `error.data` | Route | When it happens |
@@ -90,7 +84,6 @@ A route that does not exist (mistyped URL) returns `404` with a plain-text body 
 | `ATTACHMENT_NOT_FOUND_IN_RESPONSE` | `GET /responses/{response_id}/attachments/{attachment_id}` | The `attachment_id` is not in the response's `attachments` array. |
 | `ATTACHMENT_NOT_FOUND` | `GET /responses/{response_id}/attachments/{attachment_id}` | The attachment is in the response, but the file has not been captured yet. |
 | `TRACKING_NOT_FOUND` | `GET /tracking/{tracking_id}` | The `tracking_id` was not found. |
-| `TRACKED_ITEM_NOT_FOUND` | `GET /tracked-item/{tracked_item_id}` | The tracked item was not found. |
 | `TRANSFER_FILE_NOT_FOUND` | `GET /transfer-file/{transfer_file_id}` | The file transfer was not found. |
 
 ```json
@@ -131,14 +124,14 @@ Messages returned by the API:
 | `POST /tracking/bulk` | `trackings too small: expected array to have >=1 items` | The `trackings` list is empty. |
 | `POST /lawsuits/count` | `search.search_type search type not allowed` | `search_type` not accepted for counting. |
 | `POST /entities` | `search.search_key cPF inválido. Verifique o documento informado.` | `search_key` is not a valid CPF (the message is returned in Portuguese). |
-| `GET /requests/{request_id}`, `GET /responses/{response_id}`, `GET /responses/tracking/{origin_id}`, `GET /tracking/{tracking_id}`, `GET /tracked-item/{tracked_item_id}`, `GET /transfer-file/{transfer_file_id}` | `<field> invalid UUID` (e.g. `request_id invalid UUID`, `origin_id invalid UUID`) | The ID in the URL is not a UUID. |
+| `GET /requests/{request_id}`, `GET /responses/{response_id}`, `GET /responses/tracking/{origin_id}`, `GET /tracking/{tracking_id}`, `GET /transfer-file/{transfer_file_id}` | `<field> invalid UUID` (e.g. `request_id invalid UUID`, `origin_id invalid UUID`) | The ID in the URL is not a UUID. |
 | `GET /requests`, `GET /responses/tracking/{origin_id}` | `created_at_gte invalid input: expected date, received Date` and `created_at_lte invalid input: expected date, received Date` | The `created_at_gte` and `created_at_lte` date filters are **required** on these routes and must be valid dates (e.g. `2026-10-01T00:00:00.000Z`). |
 | `GET /responses` | `REQUEST_OR_ORIGIN_ID_NOT_FOUND` | The `request_id` was not sent. |
 | `GET /responses` | `REQUEST_NOT_FOUND` | The given `request_id` was not found or is not a UUID. |
 | `GET /responses/tracking/{origin_id}` | `REQUEST_OR_TRACKING_NOT_FOUND` | The given tracking was not found. |
 | `GET /requests` | `page too small: expected number to be >=1` | `page` lower than `1`. |
 | `GET /requests`, `GET /tracking` | `page invalid input: expected number, received NaN` | `page` is not a number. |
-| `GET /requests`, `GET /tracking`, `GET /tracked-item` | `page_size too small: expected number to be >=5` | `page_size` lower than `5`. |
+| `GET /requests`, `GET /tracking` | `page_size too small: expected number to be >=5` | `page_size` lower than `5`. |
 | `GET /requests`, `GET /transfer-file`, `GET /responses`, `GET /tracking` | `page_size too big: expected number to be <=N` | `page_size` above the route's maximum: `100` on `GET /requests` and `GET /transfer-file`; `1000` on `GET /responses` and `GET /tracking`. |
 | `GET /requests`, `GET /tracking` | `status invalid status value.` | `status` value not in the accepted list. |
 

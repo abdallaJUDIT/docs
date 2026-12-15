@@ -59,7 +59,7 @@ window.addEventListener('resize',function(){dim=setup();});
 
 O **Monitoramento do Diário Oficial de Justiça** varre diariamente o Diário de Justiça Eletrônico Nacional (DJEN) em busca de publicações que contenham o termo cadastrado. A busca é feita em **todos os campos de texto** da publicação — partes, advogados, órgão, texto completo — independentemente do tipo de `search_type` escolhido.
 
-Para criar um monitoramento do Diário Oficial, faça um `POST /tracking` com `response_type: "communication"`. Todo dia a Judit processa as publicações do DJEN e envia por webhook as que tiverem correspondência com o seu termo.
+Para criar um monitoramento do Diário Oficial, faça um [`POST /tracking`](/api-reference/endpoint/tracking/create) com `response_type: "communication"`. Todo dia a Judit processa as publicações do DJEN e envia por webhook as que tiverem correspondência com o seu termo.
 
 <DjenAnimation />
 
@@ -223,7 +223,7 @@ A propriedade **request_id** só é preenchida após o monitoramento ter executa
 
 ## Pausando um Monitoramento
 
-Para pausar um monitoramento, faça uma solicitação POST para a rota `/tracking/{tracking_id}/pause`:
+Para pausar um monitoramento, faça uma solicitação POST para a rota [`/tracking/{tracking_id}/pause`](/api-reference/endpoint/tracking/pause):
 
 ```bash
 curl -X POST "https://tracking.production.judit.io/tracking/a94db796-9e35-4d0c-8e05-2a6b60f32a74/pause" \
@@ -256,7 +256,7 @@ Além da pausa manual, o monitoramento pode ser pausado automaticamente quando a
 
 ## Reativando um Monitoramento
 
-Para reativar um monitoramento pausado, faça uma solicitação POST para a rota `/tracking/{tracking_id}/resume`:
+Para reativar um monitoramento pausado, faça uma solicitação POST para a rota [`/tracking/{tracking_id}/resume`](/api-reference/endpoint/tracking/resume):
 
 ```bash
 curl -X POST "https://tracking.production.judit.io/tracking/a94db796-9e35-4d0c-8e05-2a6b60f32a74/resume" \
@@ -285,7 +285,7 @@ Retorno:
 
 ## Deletando um Monitoramento
 
-Para cancelar permanentemente um monitoramento, faça uma solicitação DELETE para a rota `/tracking/{tracking_id}`:
+Para cancelar permanentemente um monitoramento, faça uma solicitação DELETE para a rota [`/tracking/{tracking_id}`](/api-reference/endpoint/tracking/delete):
 
 ```bash
 curl -X DELETE "https://tracking.production.judit.io/tracking/a94db796-9e35-4d0c-8e05-2a6b60f32a74" \
@@ -478,7 +478,7 @@ Quando o monitoramento encontra uma publicação, a Judit envia automaticamente 
 
 ## Consultando histórico de um monitoramento
 
-Para consultar o histórico de publicações encontradas por um monitoramento específico, faça uma solicitação GET para a rota `/responses/tracking/{tracking_id}`:
+Para consultar o histórico de publicações encontradas por um monitoramento específico, faça uma solicitação GET para a rota [`/responses/tracking/{tracking_id}`](/api-reference/endpoint/responses/find-by-origin):
 
 Você pode filtrar os resultados usando os parâmetros `created_at_gte` e `created_at_lte`:
 

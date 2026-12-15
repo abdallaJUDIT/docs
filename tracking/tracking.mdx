@@ -57,7 +57,7 @@ window.addEventListener('resize',function(){dim=setup();});
 
 O **Monitoramento Processual** acompanha automaticamente um processo específico pelo seu número CNJ. Você cadastra o CNJ e a Judit consulta o tribunal diariamente para você. Sempre que houver novidade — nova movimentação, anexo ou decisão — você recebe a atualização via **webhook** ou e-mail.
 
-Para criar um monitoramento processual, faça um `POST /tracking` com `search.search_type: "lawsuit_cnj"`. O monitoramento roda em segundo plano, na janela de melhor concorrência da Judit no tribunal: a primeira execução acontece nas 24 horas seguintes ao cadastro e, depois, todo dia, porque a recorrência é fixa em 1 dia.
+Para criar um monitoramento processual, faça um [`POST /tracking`](/api-reference/endpoint/tracking/create) com `search.search_type: "lawsuit_cnj"`. O monitoramento roda em segundo plano, na janela de melhor concorrência da Judit no tribunal: a primeira execução acontece nas 24 horas seguintes ao cadastro e, depois, todo dia, porque a recorrência é fixa em 1 dia.
 
 <TrackingAnimation />
 
@@ -204,7 +204,7 @@ Depois disso, o monitoramento é executado diariamente. A recorrência é fixa e
 
 ## Atualizando um Monitoramento
 
-Para atualizar um monitoramento, você pode fazer uma solicitação PATCH para a rota `/tracking/{monitoramento}`, substituindo `{monitoramento}` pelo ID do monitoramento que você deseja atualizar.
+Para atualizar um monitoramento, você pode fazer uma solicitação PATCH para a rota [`/tracking/{monitoramento}`](/api-reference/endpoint/tracking/update), substituindo `{monitoramento}` pelo ID do monitoramento que você deseja atualizar.
 
 Esta rota aceita os seguintes campos opcionais para atualização do tracking: `notification_emails`, `callback_url` e o objeto `search.search_params` (apenas `filter`, `credential` e `public_search`). Qualquer outro campo — como `recurrence`, `tags`, `search_type` ou `search_key` — é rejeitado com erro `400`.
 
@@ -222,7 +222,7 @@ curl -X PATCH "https://tracking.production.judit.io/tracking/{monitoramento}" \
 
 ## Consultando Seus Monitoramentos
 
-Para consultar todos os seus monitoramentos, você pode fazer uma solicitação GET para a rota `/tracking`. Esta rota aceita alguns parâmetros de consulta opcionais para paginar e filtrar os resultados:
+Para consultar todos os seus monitoramentos, você pode fazer uma solicitação GET para a rota [`/tracking`](/api-reference/endpoint/tracking/find-many). Esta rota aceita alguns parâmetros de consulta opcionais para paginar e filtrar os resultados:
 
 `page`: Define a página dos resultados que você deseja consultar.
 
@@ -885,7 +885,7 @@ Para cadastrar seu webhook, entre em contato com a equipe de [suporte](https://a
 
 ## Consultando Informações de um Monitoramento
 
-Para consultar todas as informações sobre um monitoramento específico, você pode fazer uma solicitação GET para a rota `/tracking/{monitoramento}`, substituindo `{monitoramento}` pelo ID do monitoramento que você deseja consultar.
+Para consultar todas as informações sobre um monitoramento específico, você pode fazer uma solicitação GET para a rota [`/tracking/{monitoramento}`](/api-reference/endpoint/tracking/find-one), substituindo `{monitoramento}` pelo ID do monitoramento que você deseja consultar.
 
 Aqui está um exemplo de como fazer isso usando curl:
 
@@ -1248,7 +1248,7 @@ Aqui está o retorno esperado:
 </Accordion>
 ## Pausando um Monitoramento
 
-Para pausar um monitoramento, você pode fazer uma solicitação POST para a rota `/tracking/{monitoramento}/pause`, substituindo `{monitoramento}` pelo ID do monitoramento que você deseja pausar.
+Para pausar um monitoramento, você pode fazer uma solicitação POST para a rota [`/tracking/{monitoramento}/pause`](/api-reference/endpoint/tracking/pause), substituindo `{monitoramento}` pelo ID do monitoramento que você deseja pausar.
 
 Aqui está um exemplo de como pausar o monitoramento usando o curl:
 
@@ -1303,7 +1303,7 @@ Valores de `tags.pause_reason`:
 Só os tipos cobrados por item são pausados pelo teto ou pelo saldo: monitoramento de documento, de documento público, de comunicação e personalizado. Os demais tipos continuam rodando.
 </Note>
 
-A reativação é manual: compre créditos adicionais e chame a rota `/tracking/{monitoramento}/resume` de cada monitoramento pausado. Ao reativar, o `tags.pause_reason` é removido. Para listar os pausados, use `GET /tracking?status=paused`.
+A reativação é manual: compre créditos adicionais e chame a rota [`/tracking/{monitoramento}/resume`](/api-reference/endpoint/tracking/resume) de cada monitoramento pausado. Ao reativar, o `tags.pause_reason` é removido. Para listar os pausados, use `GET /tracking?status=paused`.
 
 ## Reativando um Monitoramento
 
@@ -1343,7 +1343,7 @@ Aqui está um exemplo de retorno do monitoramento **ativo**
 
 ## Deletando um Monitoramento
 
-Para deletar um monitoramento, você pode fazer uma solicitação DELETE para a rota `/tracking/{monitoramento}`, substituindo `{monitoramento}` pelo ID do monitoramento que você deseja excluir.
+Para deletar um monitoramento, você pode fazer uma solicitação DELETE para a rota [`/tracking/{monitoramento}`](/api-reference/endpoint/tracking/delete), substituindo `{monitoramento}` pelo ID do monitoramento que você deseja excluir.
 
 <Warning>
 A exclusão é **definitiva**: o tracker para de rodar imediatamente, suas execuções futuras são canceladas e o histórico de respostas vinculadas a ele permanece consultável apenas via [`GET /responses`](/api-reference/endpoint/responses/find-many) com o `origin_id` antigo. Se você só quer suspender temporariamente, use [Pausar](#pausando-um-monitoramento) e depois [Reativar](#reativando-um-monitoramento).

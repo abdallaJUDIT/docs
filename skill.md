@@ -176,7 +176,7 @@ Caminhos de página: acrescente `.md` e prefixe `https://docs.judit.io/` (ex.: `
 | --- | --- | --- |
 | Crédito, KYC, background check, due diligence (todos os processos de um CPF/CNPJ/OAB/nome) | Começar barato: contagem/agregação; depois histórico com filtros | `https://docs.judit.io/cache-judit/count.md`, `https://docs.judit.io/cache-judit/cache-grouped.md`, `https://docs.judit.io/cache-judit/hotstorage.md`, `https://docs.judit.io/requests/request-document.md` |
 | Um processo específico pelo número CNJ | **Padrão: `POST /requests` com `lawsuit_cnj`** (assíncrono) | `https://docs.judit.io/requests/requests.md` |
-| CNJ quando **velocidade importa mais que atualização** | `POST /lawsuits` com `on_demand` + `cache_ttl_in_days` (caso específico) | `https://docs.judit.io/cache-judit/on-demand.md` |
+| CNJ quando **velocidade importa mais que atualização** | `POST /lawsuits` com `on_demand` + `cache_ttl_in_days` (caso específico) | `https://docs.judit.io/cache-judit/sync.md` |
 | Acompanhar processos da carteira (andamentos de CNJs conhecidos) | Monitoramento de processo | `https://docs.judit.io/tracking/tracking.md` |
 | Saber de **processos novos** contra um CPF/CNPJ/OAB | Monitoramento de novas ações **com filtros** | `https://docs.judit.io/tracking/tracking-document.md` |
 | Vigiar um universo definido por critérios (tribunal, classe, assunto, valor), sem documento | Monitoramento customizado **com filtros restritivos** | `https://docs.judit.io/tracking/tracking-custom.md` |

@@ -59,7 +59,7 @@ window.addEventListener('resize',function(){dim=setup();});
 
 **Official Justice Gazette Monitoring** scans the National Electronic Justice Gazette (DJEN) daily for publications containing the registered term. The search is performed across **all text fields** of the publication — parties, lawyers, court organ, full text — regardless of the `search_type` chosen.
 
-To create an Official Gazette tracking, send `POST /tracking` with `response_type: "communication"`. Every day Judit processes the DJEN publications and delivers via webhook the ones that match your term.
+To create an Official Gazette tracking, send [`POST /tracking`](/en/api-reference/endpoint/tracking/create) with `response_type: "communication"`. Every day Judit processes the DJEN publications and delivers via webhook the ones that match your term.
 
 <DjenAnimation />
 
@@ -223,7 +223,7 @@ The **request_id** property is only populated after the tracking has executed at
 
 ## Pausing a Tracking
 
-To pause a tracking, make a POST request to the `/tracking/{tracking_id}/pause` route:
+To pause a tracking, make a POST request to the [`/tracking/{tracking_id}/pause`](/en/api-reference/endpoint/tracking/pause) route:
 
 ```bash
 curl -X POST "https://tracking.production.judit.io/tracking/a94db796-9e35-4d0c-8e05-2a6b60f32a74/pause" \
@@ -256,7 +256,7 @@ Besides a manual pause, the tracking can be paused automatically when your compa
 
 ## Resuming a Tracking
 
-To resume a paused tracking, make a POST request to the `/tracking/{tracking_id}/resume` route:
+To resume a paused tracking, make a POST request to the [`/tracking/{tracking_id}/resume`](/en/api-reference/endpoint/tracking/resume) route:
 
 ```bash
 curl -X POST "https://tracking.production.judit.io/tracking/a94db796-9e35-4d0c-8e05-2a6b60f32a74/resume" \
@@ -285,7 +285,7 @@ Response:
 
 ## Deleting a Tracking
 
-To permanently cancel a tracking, make a DELETE request to the `/tracking/{tracking_id}` route:
+To permanently cancel a tracking, make a DELETE request to the [`/tracking/{tracking_id}`](/en/api-reference/endpoint/tracking/delete) route:
 
 ```bash
 curl -X DELETE "https://tracking.production.judit.io/tracking/a94db796-9e35-4d0c-8e05-2a6b60f32a74" \
@@ -478,7 +478,7 @@ When the tracking finds a publication, Judit automatically sends a POST to the w
 
 ## Retrieving the History of a Tracking
 
-To retrieve the history of publications found by a specific tracking, make a GET request to the `/responses/tracking/{tracking_id}` route:
+To retrieve the history of publications found by a specific tracking, make a GET request to the [`/responses/tracking/{tracking_id}`](/en/api-reference/endpoint/responses/find-by-origin) route:
 
 You can filter results using the `created_at_gte` and `created_at_lte` parameters:
 

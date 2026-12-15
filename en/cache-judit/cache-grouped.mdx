@@ -230,4 +230,43 @@ The response is synchronous (HTTP 200) and aggregates the universe across multip
 | `instances` | Instance (1 or 2). |
 | `sides` | Side of the searched party (PASSIVE, ACTIVE, INTERESTED). |
 | `person_types` | Party type (REQUERENTE, AUTOR, RÉU, etc.). |
-| `lawsuits_count` | Overall total of lawsuits
+| `lawsuits_count` | Overall total of lawsuits in the universe. |
+
+### Response example
+
+<Accordion title="See full response example">
+```json
+{
+    "classifications": [
+        { "count": 1, "value": "PROCEDIMENTO COMUM CÍVEL" },
+        { "count": 1, "value": "HOMOLOGAÇÃO DE TRANSAÇÃO EXTRAJUDICIAL" },
+        { "count": 1, "value": "PROCEDIMENTO DO JUIZADO ESPECIAL CÍVEL" }
+    ],
+    "subjects": [
+        { "count": 1, "value": "ÔNUS DA PROVA" },
+        { "count": 1, "value": "ACIDENTE DE TRÂNSITO" },
+        { "count": 1, "value": "COISAS" }
+    ],
+    "areas": [
+        { "count": 4, "value": "DIREITO CIVIL" },
+        { "count": 2, "value": "DIREITO ADMINISTRATIVO E OUTRAS MATÉRIAS DE DIREITO PÚBLICO" }
+    ],
+    "tribunals": [
+        { "count": 1, "value": "TRF2" },
+        { "count": 8, "value": "TRT1" },
+        { "count": 1, "value": "TRT1" }
+    ],
+    "phases": [
+        { "count": 11, "value": "INICIAL" },
+        { "count": 9, "value": "ARQUIVADO" }
+    ],
+    "lawsuits_count": 27
+}
+```
+</Accordion>
+
+## Next steps
+
+- To list lawsuits individually: [Hot Storage](/en/cache-judit/hotstorage).
+- For an overall count: [`POST /lawsuits/count`](/en/api-reference/endpoint/crawler/req-count).
+- To sweep multiple criteria: [Custom Search](/en/requests/custom-search).
