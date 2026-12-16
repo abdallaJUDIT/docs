@@ -514,6 +514,14 @@
     {
       "source": "/en/resource/consumption",
       "destination": "/en/resource/consumption/history"
+    },
+    {
+      "source": "/cache-judit/on-demand",
+      "destination": "/cache-judit/sync"
+    },
+    {
+      "source": "/en/cache-judit/on-demand",
+      "destination": "/en/cache-judit/sync"
     }
   ]
 }

@@ -3368,6 +3368,182 @@
           "callback_url": {
             "type": "string",
             "format": "uri"
+          },
+          "search": {
+            "type": "object",
+            "description": "Parâmetros de busca atualizáveis do monitoramento. Envie null em campos de filter, credential ou should_search_superior_instances para removê-los.",
+            "properties": {
+              "search_params": {
+                "type": "object",
+                "properties": {
+                  "public_search": {
+                    "type": "boolean"
+                  },
+                  "should_search_superior_instances": {
+                    "type": "boolean",
+                    "nullable": true
+                  },
+                  "credential": {
+                    "type": "object",
+                    "properties": {
+                      "customer_key": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    }
+                  },
+                  "filter": {
+                    "type": "object",
+                    "properties": {
+                      "side": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          "Passive",
+                          "Active",
+                          "Interested",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "party_names": {
+                        "type": "array",
+                        "nullable": true,
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "party_documents": {
+                        "type": "array",
+                        "nullable": true,
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "distribution_date_gte": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                      },
+                      "distribution_date_lte": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                      },
+                      "tribunals": {
+                        "type": "object",
+                        "nullable": true,
+                        "properties": {
+                          "keys": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "not_equal": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "keys",
+                          "not_equal"
+                        ]
+                      },
+                      "classification_codes": {
+                        "type": "object",
+                        "nullable": true,
+                        "properties": {
+                          "keys": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "not_equal": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "keys",
+                          "not_equal"
+                        ]
+                      },
+                      "classification_names": {
+                        "type": "object",
+                        "nullable": true,
+                        "properties": {
+                          "keys": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "not_equal": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "keys",
+                          "not_equal"
+                        ]
+                      },
+                      "subject_codes": {
+                        "type": "object",
+                        "nullable": true,
+                        "properties": {
+                          "contains": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "not_contains": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "contains",
+                          "not_contains"
+                        ]
+                      },
+                      "subject_names": {
+                        "type": "object",
+                        "nullable": true,
+                        "properties": {
+                          "contains": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "not_contains": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "contains",
+                          "not_contains"
+                        ]
+                      },
+                      "amount_lte": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "amount_gte": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       },
