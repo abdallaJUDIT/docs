@@ -34,7 +34,7 @@ A **Consulta Síncrona de Quantidade** retorna apenas o **total** de processos n
 </CardGroup>
 
 <Note>
-Para apenas saber **se existe** processo (booleano), use [`POST /lawsuits` com `page_size: 1`](/cache-judit/has-lawsuits). Para a lista completa de processos, use [`POST /lawsuits` (Hot Storage)](/cache-judit/hotstorage).
+Para apenas saber **se existe** processo (booleano), use `POST /lawsuits` com `page_size: 1`. Para a lista completa de processos, use [`POST /lawsuits` (Hot Storage)](/cache-judit/hotstorage).
 </Note>
 
 ## Passo 1: Criar a Consulta (POST)
@@ -298,7 +298,6 @@ Sem filtros, o `total` traz **todos** os processos do datalake vinculados ao doc
 
 ## Próximos passos
 
-* **[Tem Processo? (true/false)](/cache-judit/has-lawsuits)** — gate booleano leve.
 * **[Hot Storage (lista completa)](/cache-judit/hotstorage)** — listagem com paginação.
 * **[Agregações Sintéticas](/cache-judit/cache-grouped)** — buckets por tribunal, classe, fase, polo.
 * **[Consulta assíncrona (Requests)](/requests/requests)** — dados frescos do tribunal.

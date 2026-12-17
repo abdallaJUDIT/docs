@@ -2,8 +2,9 @@
 title: "Asynchronous Lawsuit Query by CNJ"
 sidebarTitle: "Lawsuit Query"
 description: "Asynchronous flow to query a specific lawsuit by its CNJ number on the Judit API: create the request, watch its status and read the full result, with optional AI summary."
-keywords: ["lawsuit query", "cnj", "async", "webhook", "cached_response"]
+keywords: ["lawsuit query", "cnj", "async", "webhook", "cached_response", "search lawsuit by number", "lookup lawsuit", "cnj number", "movements", "attachments", "tracking"]
 icon: "magnifying-glass"
+boost: 3
 ---
 
 import { EndpointBadges } from '/snippets/badges.mdx';
@@ -1337,6 +1338,5 @@ The response contains the `attachment_url` field with the download link. See the
 
 * **[Webhook & Callbacks](/en/webhook/callbacks)** — receive automatic notifications when the search ends.
 * **[Hot Storage (sync)](/en/cache-judit/hotstorage)** — for an immediate response (cached).
-* **[Has Lawsuits? (true/false)](/en/cache-judit/has-lawsuits)** — lightweight boolean gate.
 * **[Lawsuits Count](/en/cache-judit/count)** — only the total.
 * **[Error Codes](/en/resource/errors)** — troubleshooting.
