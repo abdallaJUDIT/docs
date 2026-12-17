@@ -101,7 +101,7 @@ The **Asynchronous Lawsuit Query** is the most complete and freshest way to fetc
   </Card>
 </CardGroup>
 
-> If speed beats freshness (e.g. on-screen validation, interactive dashboard), use the [Hot Storage Synchronous Query](/en/cache-judit/hotstorage) — millisecond response from Judit's datalake. If you want a single synchronous call with a freshness guarantee at the court (no polling or webhook to manage), see the [On-Demand Query](/en/cache-judit/sync).
+> If speed beats freshness (e.g. on-screen validation, interactive dashboard), use the [Hot Storage Synchronous Query](/en/cache-judit/hotstorage) — millisecond response from Judit's datalake. For a specific lawsuit by CNJ, this asynchronous query is the recommended path: based on the cache rule, Judit triggers a query at the court when the data is stale. This is not a 100% guarantee, since a court block or instability can prevent the refresh. Because the result is asynchronous, prefer receiving it via [webhook](/en/webhook/callbacks) instead of polling. The [Synchronous Lawsuit Query](/en/cache-judit/sync) by CNJ only reads the datalake and is not suited when you need fresh data.
 
 ## Asynchronous on-demand flow (overview)
 

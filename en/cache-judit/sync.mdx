@@ -13,7 +13,7 @@ import { EndpointBadges } from '/snippets/badges.mdx';
 
 The **Synchronous Lawsuit Query** looks up a specific lawsuit by its **CNJ number** directly in the **JUDIT datalake**, with an immediate response. Because the data comes from our database, the lawsuit may not exist in the datalake yet or may not reflect a movement just published at the court.
 
-When you need a **fresh extraction directly from the court**, attachments, AI summary, or monitoring, use the [Asynchronous Query](/en/requests/requests).
+When you need a **fresh extraction directly from the court**, attachments, AI summary, or monitoring, use the [Asynchronous Query](/en/requests/requests), which is the recommended path. Because the result is asynchronous, prefer receiving it via [webhook](/en/webhook/callbacks) instead of polling.
 </Warning>
 
 The Synchronous Lawsuit Query uses the **same endpoint** as the [Synchronous Datalake Query](/en/cache-judit/hotstorage) — `POST /lawsuits` — searching with `search_type: "lawsuit_cnj"`.

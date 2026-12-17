@@ -108,7 +108,7 @@ A **Busca Processual Assíncrona** é a forma mais completa e atualizada de cons
   </Card>
 </CardGroup>
 
-> Se a velocidade é mais importante que a frescor (ex.: validação em tela, dashboard interativo), prefira a [Consulta Síncrona Hot Storage](/cache-judit/hotstorage) — a resposta vem em milissegundos do datalake JUDIT. Se você quer uma única chamada síncrona com garantia de atualização no tribunal (sem gerenciar polling ou webhook), veja a [Consulta On-Demand](/cache-judit/sync).
+> Se a velocidade é mais importante que a atualização (ex.: validação em tela, dashboard interativo), prefira a [Consulta Síncrona Hot Storage](/cache-judit/hotstorage) — a resposta vem em milissegundos do datalake JUDIT. Para um processo específico por CNJ, esta consulta assíncrona é o caminho recomendado: pela regra de cache, a JUDIT dispara a consulta no tribunal quando o dado está desatualizado. Isso não é garantia de 100%, porque bloqueio ou instabilidade do tribunal podem impedir a atualização. Como o resultado é assíncrono, prefira receber por [webhook](/webhook/callbacks) em vez de fazer polling. A [Consulta Processual Síncrona](/cache-judit/sync) por CNJ só lê o datalake e não é indicada quando você precisa do dado atualizado.
 
 ## Fluxo assíncrono on-demand (visão geral)
 

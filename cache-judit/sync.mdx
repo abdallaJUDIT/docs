@@ -13,7 +13,7 @@ import { EndpointBadges } from '/snippets/badges.mdx';
 
 A **Consulta Processual Síncrona** busca um processo específico pelo **número CNJ** diretamente no **datalake da JUDIT**, com resposta imediata. Como os dados vêm da nossa base, o processo pode não existir ainda no datalake ou não refletir uma movimentação recém-publicada no tribunal.
 
-Quando você precisa de **extração atualizada diretamente no tribunal**, anexos, resumo por IA ou monitoramento, utilize a [Consulta Assíncrona](/requests/requests).
+Quando você precisa de **extração atualizada diretamente no tribunal**, anexos, resumo por IA ou monitoramento, utilize a [Consulta Assíncrona](/requests/requests), que é o caminho recomendado. Como o resultado é assíncrono, prefira receber por [webhook](/webhook/callbacks) em vez de fazer polling.
 </Warning>
 
 A Consulta Processual Síncrona usa o **mesmo endpoint** da [Consulta Síncrona ao Datalake](/cache-judit/hotstorage) — `POST /lawsuits` — buscando por `search_type: "lawsuit_cnj"`.
