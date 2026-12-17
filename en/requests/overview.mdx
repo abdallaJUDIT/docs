@@ -1,0 +1,44 @@
+---
+title: "Queries Overview"
+sidebarTitle: "Overview"
+description: "Choose between asynchronous queries (latest data from the court) and synchronous queries (immediate answer from the Judit datalake)."
+icon: "compass"
+boost: 1
+---
+
+The Judit API offers two query modes. Pick the one that fits your flow: the latest data from the court, or an immediate answer.
+
+## Asynchronous Requests
+
+You create a request, follow its status and read the full result (or receive it by [webhook](/en/webhook/callbacks)).
+
+<CardGroup cols={3}>
+  <Card title="Lawsuit Query" icon="magnifying-glass" href="/en/requests/requests">
+    Query a specific lawsuit by its CNJ number: create the request, follow its status and read the result.
+  </Card>
+  <Card title="Historical by Document" icon="id-card" href="/en/requests/request-document">
+    Retrieve the lawsuit history linked to a CPF, CNPJ, OAB or Name.
+  </Card>
+  <Card title="Custom Search" icon="filter" href="/en/requests/custom-search">
+    Combine filters (court, claim amount, distribution date, parties) in advanced searches.
+  </Card>
+</CardGroup>
+
+## Synchronous Requests
+
+Immediate answer, in milliseconds, with data already indexed in the Judit datalake.
+
+<CardGroup cols={2}>
+  <Card title="Hot Storage" icon="fire" href="/en/cache-judit/hotstorage">
+    Query the datalake by CPF, CNPJ, OAB or Name.
+  </Card>
+  <Card title="Synchronous lawsuit query" icon="bolt" href="/en/cache-judit/sync">
+    Query a specific lawsuit by CNJ number directly from the datalake.
+  </Card>
+  <Card title="Lawsuits Count" icon="hashtag" href="/en/cache-judit/count">
+    Total count of lawsuits for a CPF, CNPJ, OAB or Name.
+  </Card>
+  <Card title="Synthetic historical consultation" icon="chart-simple" href="/en/cache-judit/cache-grouped">
+    Aggregated counts by court, class, area, status, phase, instance and party.
+  </Card>
+</CardGroup>
