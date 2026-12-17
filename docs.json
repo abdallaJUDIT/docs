@@ -107,6 +107,7 @@
                 "group": "Consultas Assíncronas",
                 "icon": "clock",
                 "pages": [
+                  "requests/overview",
                   "requests/requests",
                   "requests/request-document",
                   "requests/custom-search"
@@ -133,6 +134,7 @@
                 "group": "Monitoramento",
                 "icon": "radar",
                 "pages": [
+                  "tracking/overview",
                   "tracking/tracking",
                   "tracking/tracking-document",
                   "tracking/tracking-custom",
@@ -397,6 +399,7 @@
                 "group": "Asynchronous Requests",
                 "icon": "clock",
                 "pages": [
+                  "en/requests/overview",
                   "en/requests/requests",
                   "en/requests/request-document",
                   "en/requests/custom-search"
@@ -423,6 +426,7 @@
                 "group": "Tracking",
                 "icon": "radar",
                 "pages": [
+                  "en/tracking/overview",
                   "en/tracking/tracking",
                   "en/tracking/tracking-document",
                   "en/tracking/tracking-custom",

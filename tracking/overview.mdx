@@ -1,0 +1,30 @@
+---
+title: "Visão Geral do Monitoramento"
+sidebarTitle: "Visão Geral"
+description: "Acompanhe processos, novas ações e o Diário Oficial automaticamente e receba os resultados por webhook."
+icon: "compass"
+boost: 1
+---
+
+O monitoramento da Judit consulta os tribunais automaticamente e avisa você por [webhook](/webhook/callbacks) quando algo muda. Escolha o tipo que combina com o que você precisa acompanhar.
+
+<CardGroup cols={2}>
+  <Card title="Monitoramento Processual" icon="radar" href="/tracking/tracking">
+    Acompanhe as movimentações de um processo específico pelo número CNJ.
+  </Card>
+  <Card title="Monitoramento por Documento" icon="id-card" href="/tracking/tracking-document">
+    Detecte novos processos vinculados a um CPF, CNPJ ou OAB.
+  </Card>
+  <Card title="Customizado" icon="filter" href="/tracking/tracking-custom">
+    Use filtros avançados (tribunal, valor da causa, data de distribuição, partes) para acompanhar só o que importa.
+  </Card>
+  <Card title="Monitoramento do Diário Oficial" icon="newspaper" href="/tracking/tracking-communication">
+    Monitore o DJEN por CPF, CNPJ, OAB ou qualquer termo.
+  </Card>
+</CardGroup>
+
+## Receber os resultados
+
+<Card title="Webhooks" icon="webhook" href="/webhook/callbacks">
+  Configure URLs de callback para receber em tempo real os resultados de consultas e monitoramentos.
+</Card>

@@ -1,0 +1,44 @@
+---
+title: "Visão Geral das Consultas"
+sidebarTitle: "Visão Geral"
+description: "Escolha entre consultas assíncronas (dado mais recente no tribunal) e síncronas (resposta imediata no datalake da Judit)."
+icon: "compass"
+boost: 1
+---
+
+A Judit API oferece dois modos de consulta. Escolha de acordo com o que o seu fluxo precisa: o dado mais recente do tribunal ou uma resposta imediata.
+
+## Consultas Assíncronas
+
+Você cria uma requisição, acompanha o status e lê o resultado completo (ou recebe por [webhook](/webhook/callbacks)).
+
+<CardGroup cols={3}>
+  <Card title="Consulta Processual" icon="magnifying-glass" href="/requests/requests">
+    Consulte um processo específico pelo número CNJ: criação da requisição, acompanhamento de status e leitura do resultado.
+  </Card>
+  <Card title="Histórica por Documento" icon="id-card" href="/requests/request-document">
+    Recupere o histórico de processos vinculado a um CPF, CNPJ, OAB ou Nome.
+  </Card>
+  <Card title="Consulta Customizada" icon="filter" href="/requests/custom-search">
+    Combine filtros (tribunal, valor da causa, data de distribuição, partes) em buscas avançadas.
+  </Card>
+</CardGroup>
+
+## Consultas Síncronas
+
+Resposta imediata, em milissegundos, com dados já indexados no datalake da Judit.
+
+<CardGroup cols={2}>
+  <Card title="Hot Storage" icon="fire" href="/cache-judit/hotstorage">
+    Consulte o datalake por CPF, CNPJ, OAB ou Nome.
+  </Card>
+  <Card title="Consulta processual síncrona" icon="bolt" href="/cache-judit/sync">
+    Consulte um processo específico pelo número CNJ diretamente no datalake.
+  </Card>
+  <Card title="Quantidade de Processos" icon="hashtag" href="/cache-judit/count">
+    Contagem total de processos para um CPF, CNPJ, OAB ou Nome.
+  </Card>
+  <Card title="Consulta histórica sintética" icon="chart-simple" href="/cache-judit/cache-grouped">
+    Contagens agregadas por tribunal, classe, área, status, fase, instância e parte.
+  </Card>
+</CardGroup>
