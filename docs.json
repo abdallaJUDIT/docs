@@ -150,7 +150,7 @@
             ]
           },
           {
-            "tab": "Dados e Penal",
+            "tab": "Dados Cadastrais e Penais",
             "icon": "id-card",
             "groups": [
               {
@@ -440,7 +440,7 @@
             ]
           },
           {
-            "tab": "Data & Criminal",
+            "tab": "Registration & Criminal Data",
             "icon": "id-card",
             "groups": [
               {
