@@ -29,94 +29,43 @@
         "language": "pt-BR",
         "tabs": [
           {
-            "tab": "Documentação",
+            "tab": "Começar",
+            "icon": "rocket",
             "groups": [
               {
                 "group": "Primeiros Passos",
+                "icon": "play",
                 "pages": [
                   "introduction/introduction",
                   "introduction/quickstart",
                   "introduction/authentication"
-                ]
+                ],
+                "boost": 3
               },
               {
                 "group": "Conceitos Fundamentais",
+                "icon": "book-open",
                 "pages": [
                   "essentialConcepts/pagination",
-                  "essentialConcepts/rate-limits"
-                ]
-              },
-              {
-                "group": "Modelo de Dados (Schemas)",
-                "pages": [
-                  "schemas/lawsuit-object",
-                  "schemas/lawsuit-enums",
-                  "schemas/lawsuit-tags",
-                  "schemas/warrant",
-                  "schemas/penal-execution",
-                  "schemas/entity",
-                  "schemas/communication"
-                ]
-              },
-              {
-                "group": "Consultas Assíncronas",
-                "pages": [
-                  "requests/requests",
-                  "requests/request-document",
-                  "requests/custom-search"
-                ]
-              },
-              {
-                "group": "Consultas Síncronas",
-                "pages": [
-                  "cache-judit/hotstorage",
-                  "cache-judit/sync",
-                  "cache-judit/count",
-                  "cache-judit/cache-grouped"
-                ]
-              },
-              {
-                "group": "Monitoramento",
-                "pages": [
-                  "tracking/tracking",
-                  "tracking/tracking-document",
-                  "tracking/tracking-custom",
-                  "tracking/tracking-communication"
-                ]
-              },
-              {
-                "group": "Dados Cadastrais",
-                "pages": [
-                  "registration-data/registration-data"
-                ]
-              },
-              {
-                "group": "Consultas Penais",
-                "pages": [
-                  "criminal-consultation/warrant",
-                  "criminal-consultation/criminal-execution"
-                ]
-              },
-              {
-                "group": "Transferência de Arquivos",
-                "pages": [
-                  "file-transfer/file-transfer"
-                ]
-              },
-              {
-                "group": "Cofre de Credenciais",
-                "pages": [
-                  "essentials/cofre-de-credenciais"
-                ]
-              },
-              {
-                "group": "Webhook",
-                "pages": [
-                  "webhook/callbacks"
+                  "essentialConcepts/rate-limits",
+                  {
+                    "group": "Modelo de Dados (Schemas)",
+                    "icon": "database",
+                    "pages": [
+                      "schemas/lawsuit-object",
+                      "schemas/lawsuit-enums",
+                      "schemas/lawsuit-tags",
+                      "schemas/warrant",
+                      "schemas/penal-execution",
+                      "schemas/entity",
+                      "schemas/communication"
+                    ]
+                  }
                 ]
               },
               {
                 "group": "Recursos",
+                "icon": "toolbox",
                 "pages": [
                   {
                     "group": "Consumo",
@@ -127,39 +76,156 @@
                       "resource/consumption/credits"
                     ]
                   },
-                  "resource/faq",
-                  "resource/glossary",
-                  "resource/postman-collection",
-                  "resource/mcp",
-                  "resource/courtCoverage",
-                  "resource/errors",
-                  "resource/support"
+                  {
+                    "group": "Ferramentas",
+                    "icon": "wrench",
+                    "pages": [
+                      "resource/postman-collection",
+                      "resource/mcp"
+                    ]
+                  },
+                  {
+                    "group": "Ajuda",
+                    "icon": "life-ring",
+                    "pages": [
+                      "resource/faq",
+                      "resource/glossary",
+                      "resource/errors",
+                      "resource/courtCoverage",
+                      "resource/support"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Consultas",
+            "icon": "magnifying-glass",
+            "groups": [
+              {
+                "group": "Consultas Assíncronas",
+                "icon": "clock",
+                "pages": [
+                  "requests/requests",
+                  "requests/request-document",
+                  "requests/custom-search"
+                ],
+                "boost": 2
+              },
+              {
+                "group": "Consultas Síncronas",
+                "icon": "bolt",
+                "pages": [
+                  "cache-judit/hotstorage",
+                  "cache-judit/sync",
+                  "cache-judit/count",
+                  "cache-judit/cache-grouped"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Monitoramento",
+            "icon": "bell",
+            "groups": [
+              {
+                "group": "Monitoramento",
+                "icon": "radar",
+                "pages": [
+                  "tracking/tracking",
+                  "tracking/tracking-document",
+                  "tracking/tracking-custom",
+                  "tracking/tracking-communication"
+                ],
+                "boost": 2
+              },
+              {
+                "group": "Webhook",
+                "icon": "webhook",
+                "pages": [
+                  "webhook/callbacks"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Dados e Penal",
+            "icon": "id-card",
+            "groups": [
+              {
+                "group": "Dados Cadastrais",
+                "icon": "id-card",
+                "pages": [
+                  "registration-data/registration-data"
+                ]
+              },
+              {
+                "group": "Consultas Penais",
+                "icon": "gavel",
+                "pages": [
+                  "criminal-consultation/warrant",
+                  "criminal-consultation/criminal-execution"
+                ]
+              },
+              {
+                "group": "Transferência de Arquivos",
+                "icon": "file-arrow-down",
+                "pages": [
+                  "file-transfer/file-transfer"
+                ]
+              },
+              {
+                "group": "Cofre de Credenciais",
+                "icon": "key",
+                "pages": [
+                  "essentials/cofre-de-credenciais"
                 ]
               }
             ]
           },
           {
             "tab": "Referência da API",
+            "icon": "terminal",
             "groups": [
               {
-                "group": "Requests · Consultas Assíncronas",
+                "group": "Consultas",
+                "icon": "magnifying-glass",
                 "pages": [
-                  "api-reference/endpoint/requests/create",
-                  "api-reference/endpoint/requests/find-one",
-                  "api-reference/endpoint/requests/find-many",
-                  "api-reference/endpoint/requests/delete"
-                ]
-              },
-              {
-                "group": "Responses · Resultados das Consultas",
-                "pages": [
-                  "api-reference/endpoint/responses/find-one",
-                  "api-reference/endpoint/responses/find-many",
-                  "api-reference/endpoint/responses/find-by-origin"
-                ]
+                  {
+                    "group": "Requests · Consultas Assíncronas",
+                    "icon": "clock",
+                    "pages": [
+                      "api-reference/endpoint/requests/create",
+                      "api-reference/endpoint/requests/find-one",
+                      "api-reference/endpoint/requests/find-many",
+                      "api-reference/endpoint/requests/delete"
+                    ]
+                  },
+                  {
+                    "group": "Responses · Resultados das Consultas",
+                    "icon": "inbox",
+                    "pages": [
+                      "api-reference/endpoint/responses/find-one",
+                      "api-reference/endpoint/responses/find-many",
+                      "api-reference/endpoint/responses/find-by-origin"
+                    ]
+                  },
+                  {
+                    "group": "Lawsuits · Consultas Síncronas (Cache JUDIT)",
+                    "icon": "bolt",
+                    "pages": [
+                      "api-reference/endpoint/crawler/req-count",
+                      "api-reference/endpoint/crawler/req-hotStorage",
+                      "api-reference/endpoint/crawler/req-grouped"
+                    ]
+                  }
+                ],
+                "boost": 0.5
               },
               {
                 "group": "Tracking · Monitoramento",
+                "icon": "bell",
                 "pages": [
                   "api-reference/endpoint/tracking/create",
                   "api-reference/endpoint/tracking/bulk-create",
@@ -169,45 +235,50 @@
                   "api-reference/endpoint/tracking/pause",
                   "api-reference/endpoint/tracking/resume",
                   "api-reference/endpoint/tracking/delete"
-                ]
+                ],
+                "boost": 0.5
               },
               {
-                "group": "Lawsuits · Consultas Síncronas (Cache JUDIT)",
+                "group": "Dados e Arquivos",
+                "icon": "folder-tree",
                 "pages": [
-                  "api-reference/endpoint/crawler/req-count",
-                  "api-reference/endpoint/crawler/req-hotStorage",
-                  "api-reference/endpoint/crawler/req-grouped"
-                ]
-              },
-              {
-                "group": "Lawsuits · Dados Cadastrais 2",
-                "pages": [
-                  "api-reference/endpoint/registrationData/create"
-                ]
-              },
-              {
-                "group": "Anexos de Processos",
-                "pages": [
-                  "api-reference/endpoint/attachments/attachment-access",
-                  "api-reference/endpoint/attachments/attachment-consolidated",
-                  "api-reference/endpoint/attachments/attachment-access-warrant"
-                ]
-              },
-              {
-                "group": "Transferência de Arquivos",
-                "pages": [
-                  "api-reference/endpoint/file-transfer/find-many",
-                  "api-reference/endpoint/file-transfer/find-one",
-                  "api-reference/endpoint/file-transfer/update"
-                ]
+                  {
+                    "group": "Lawsuits · Dados Cadastrais",
+                    "icon": "id-card",
+                    "pages": [
+                      "api-reference/endpoint/registrationData/create"
+                    ]
+                  },
+                  {
+                    "group": "Anexos de Processos",
+                    "icon": "paperclip",
+                    "pages": [
+                      "api-reference/endpoint/attachments/attachment-access",
+                      "api-reference/endpoint/attachments/attachment-consolidated",
+                      "api-reference/endpoint/attachments/attachment-access-warrant"
+                    ]
+                  },
+                  {
+                    "group": "Transferência de Arquivos",
+                    "icon": "file-arrow-down",
+                    "pages": [
+                      "api-reference/endpoint/file-transfer/find-many",
+                      "api-reference/endpoint/file-transfer/find-one",
+                      "api-reference/endpoint/file-transfer/update"
+                    ]
+                  }
+                ],
+                "boost": 0.5
               },
               {
                 "group": "Cofre de Credenciais",
+                "icon": "key",
                 "pages": [
                   "api-reference/endpoint/vault/vault",
                   "api-reference/endpoint/vault/vaultcreate",
                   "api-reference/endpoint/vault/vaultcertificate"
-                ]
+                ],
+                "boost": 0.5
               }
             ]
           },
@@ -239,7 +310,8 @@
                   "api-reference/endpoint/miner/tribunals-list"
                 ]
               }
-            ]
+            ],
+            "icon": "pickaxe"
           }
         ]
       },
@@ -247,94 +319,43 @@
         "language": "en",
         "tabs": [
           {
-            "tab": "Documentation",
+            "tab": "Start",
+            "icon": "rocket",
             "groups": [
               {
                 "group": "Getting Started",
+                "icon": "play",
                 "pages": [
                   "en/introduction/introduction",
                   "en/introduction/quickstart",
                   "en/introduction/authentication"
-                ]
+                ],
+                "boost": 3
               },
               {
                 "group": "Core Concepts",
+                "icon": "book-open",
                 "pages": [
                   "en/essentialConcepts/pagination",
-                  "en/essentialConcepts/rate-limits"
-                ]
-              },
-              {
-                "group": "Data Models (Schemas)",
-                "pages": [
-                  "en/schemas/lawsuit-object",
-                  "en/schemas/lawsuit-enums",
-                  "en/schemas/lawsuit-tags",
-                  "en/schemas/warrant",
-                  "en/schemas/penal-execution",
-                  "en/schemas/entity",
-                  "en/schemas/communication"
-                ]
-              },
-              {
-                "group": "Asynchronous Requests",
-                "pages": [
-                  "en/requests/requests",
-                  "en/requests/request-document",
-                  "en/requests/custom-search"
-                ]
-              },
-              {
-                "group": "Synchronous Requests",
-                "pages": [
-                  "en/cache-judit/hotstorage",
-                  "en/cache-judit/sync",
-                  "en/cache-judit/count",
-                  "en/cache-judit/cache-grouped"
-                ]
-              },
-              {
-                "group": "Tracking",
-                "pages": [
-                  "en/tracking/tracking",
-                  "en/tracking/tracking-document",
-                  "en/tracking/tracking-custom",
-                  "en/tracking/tracking-communication"
-                ]
-              },
-              {
-                "group": "Registration Data",
-                "pages": [
-                  "en/registration-data/registration-data"
-                ]
-              },
-              {
-                "group": "Criminal Records",
-                "pages": [
-                  "en/criminal-consultation/warrant",
-                  "en/criminal-consultation/criminal-execution"
-                ]
-              },
-              {
-                "group": "File Transfer",
-                "pages": [
-                  "en/file-transfer/file-transfer"
-                ]
-              },
-              {
-                "group": "Credentials Vault",
-                "pages": [
-                  "en/essentials/cofre-de-credenciais"
-                ]
-              },
-              {
-                "group": "Webhook",
-                "pages": [
-                  "en/webhook/callbacks"
+                  "en/essentialConcepts/rate-limits",
+                  {
+                    "group": "Data Models (Schemas)",
+                    "icon": "database",
+                    "pages": [
+                      "en/schemas/lawsuit-object",
+                      "en/schemas/lawsuit-enums",
+                      "en/schemas/lawsuit-tags",
+                      "en/schemas/warrant",
+                      "en/schemas/penal-execution",
+                      "en/schemas/entity",
+                      "en/schemas/communication"
+                    ]
+                  }
                 ]
               },
               {
                 "group": "Resources",
+                "icon": "toolbox",
                 "pages": [
                   {
                     "group": "Consumption",
@@ -345,39 +366,156 @@
                       "en/resource/consumption/credits"
                     ]
                   },
-                  "en/resource/faq",
-                  "en/resource/glossary",
-                  "en/resource/postman-collection",
-                  "en/resource/mcp",
-                  "en/resource/courtCoverage",
-                  "en/resource/errors",
-                  "en/resource/support"
+                  {
+                    "group": "Tools",
+                    "icon": "wrench",
+                    "pages": [
+                      "en/resource/postman-collection",
+                      "en/resource/mcp"
+                    ]
+                  },
+                  {
+                    "group": "Help",
+                    "icon": "life-ring",
+                    "pages": [
+                      "en/resource/faq",
+                      "en/resource/glossary",
+                      "en/resource/errors",
+                      "en/resource/courtCoverage",
+                      "en/resource/support"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Queries",
+            "icon": "magnifying-glass",
+            "groups": [
+              {
+                "group": "Asynchronous Requests",
+                "icon": "clock",
+                "pages": [
+                  "en/requests/requests",
+                  "en/requests/request-document",
+                  "en/requests/custom-search"
+                ],
+                "boost": 2
+              },
+              {
+                "group": "Synchronous Requests",
+                "icon": "bolt",
+                "pages": [
+                  "en/cache-judit/hotstorage",
+                  "en/cache-judit/sync",
+                  "en/cache-judit/count",
+                  "en/cache-judit/cache-grouped"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Tracking",
+            "icon": "bell",
+            "groups": [
+              {
+                "group": "Tracking",
+                "icon": "radar",
+                "pages": [
+                  "en/tracking/tracking",
+                  "en/tracking/tracking-document",
+                  "en/tracking/tracking-custom",
+                  "en/tracking/tracking-communication"
+                ],
+                "boost": 2
+              },
+              {
+                "group": "Webhook",
+                "icon": "webhook",
+                "pages": [
+                  "en/webhook/callbacks"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Data & Criminal",
+            "icon": "id-card",
+            "groups": [
+              {
+                "group": "Registration Data",
+                "icon": "id-card",
+                "pages": [
+                  "en/registration-data/registration-data"
+                ]
+              },
+              {
+                "group": "Criminal Records",
+                "icon": "gavel",
+                "pages": [
+                  "en/criminal-consultation/warrant",
+                  "en/criminal-consultation/criminal-execution"
+                ]
+              },
+              {
+                "group": "File Transfer",
+                "icon": "file-arrow-down",
+                "pages": [
+                  "en/file-transfer/file-transfer"
+                ]
+              },
+              {
+                "group": "Credentials Vault",
+                "icon": "key",
+                "pages": [
+                  "en/essentials/cofre-de-credenciais"
                 ]
               }
             ]
           },
           {
             "tab": "API Reference",
+            "icon": "terminal",
             "groups": [
               {
-                "group": "Requests · Asynchronous Queries",
+                "group": "Queries",
+                "icon": "magnifying-glass",
                 "pages": [
-                  "en/api-reference/endpoint/requests/create",
-                  "en/api-reference/endpoint/requests/find-one",
-                  "en/api-reference/endpoint/requests/find-many",
-                  "en/api-reference/endpoint/requests/delete"
-                ]
-              },
-              {
-                "group": "Responses · Query Results",
-                "pages": [
-                  "en/api-reference/endpoint/responses/find-one",
-                  "en/api-reference/endpoint/responses/find-many",
-                  "en/api-reference/endpoint/responses/find-by-origin"
-                ]
+                  {
+                    "group": "Requests · Asynchronous Queries",
+                    "icon": "clock",
+                    "pages": [
+                      "en/api-reference/endpoint/requests/create",
+                      "en/api-reference/endpoint/requests/find-one",
+                      "en/api-reference/endpoint/requests/find-many",
+                      "en/api-reference/endpoint/requests/delete"
+                    ]
+                  },
+                  {
+                    "group": "Responses · Query Results",
+                    "icon": "inbox",
+                    "pages": [
+                      "en/api-reference/endpoint/responses/find-one",
+                      "en/api-reference/endpoint/responses/find-many",
+                      "en/api-reference/endpoint/responses/find-by-origin"
+                    ]
+                  },
+                  {
+                    "group": "Lawsuits · Synchronous Queries (JUDIT Cache)",
+                    "icon": "bolt",
+                    "pages": [
+                      "en/api-reference/endpoint/crawler/req-count",
+                      "en/api-reference/endpoint/crawler/req-hotStorage",
+                      "en/api-reference/endpoint/crawler/req-grouped"
+                    ]
+                  }
+                ],
+                "boost": 0.5
               },
               {
                 "group": "Tracking · Monitoring",
+                "icon": "bell",
                 "pages": [
                   "en/api-reference/endpoint/tracking/create",
                   "en/api-reference/endpoint/tracking/bulk-create",
@@ -387,45 +525,50 @@
                   "en/api-reference/endpoint/tracking/pause",
                   "en/api-reference/endpoint/tracking/resume",
                   "en/api-reference/endpoint/tracking/delete"
-                ]
+                ],
+                "boost": 0.5
               },
               {
-                "group": "Lawsuits · Synchronous Queries (JUDIT Cache)",
+                "group": "Data & Files",
+                "icon": "folder-tree",
                 "pages": [
-                  "en/api-reference/endpoint/crawler/req-count",
-                  "en/api-reference/endpoint/crawler/req-hotStorage",
-                  "en/api-reference/endpoint/crawler/req-grouped"
-                ]
-              },
-              {
-                "group": "Lawsuits · Registration Data",
-                "pages": [
-                  "en/api-reference/endpoint/registrationData/create"
-                ]
-              },
-              {
-                "group": "Lawsuit Attachments",
-                "pages": [
-                  "en/api-reference/endpoint/attachments/attachment-access",
-                  "en/api-reference/endpoint/attachments/attachment-consolidated",
-                  "en/api-reference/endpoint/attachments/attachment-access-warrant"
-                ]
-              },
-              {
-                "group": "File Transfer",
-                "pages": [
-                  "en/api-reference/endpoint/file-transfer/find-many",
-                  "en/api-reference/endpoint/file-transfer/find-one",
-                  "en/api-reference/endpoint/file-transfer/update"
-                ]
+                  {
+                    "group": "Lawsuits · Registration Data",
+                    "icon": "id-card",
+                    "pages": [
+                      "en/api-reference/endpoint/registrationData/create"
+                    ]
+                  },
+                  {
+                    "group": "Lawsuit Attachments",
+                    "icon": "paperclip",
+                    "pages": [
+                      "en/api-reference/endpoint/attachments/attachment-access",
+                      "en/api-reference/endpoint/attachments/attachment-consolidated",
+                      "en/api-reference/endpoint/attachments/attachment-access-warrant"
+                    ]
+                  },
+                  {
+                    "group": "File Transfer",
+                    "icon": "file-arrow-down",
+                    "pages": [
+                      "en/api-reference/endpoint/file-transfer/find-many",
+                      "en/api-reference/endpoint/file-transfer/find-one",
+                      "en/api-reference/endpoint/file-transfer/update"
+                    ]
+                  }
+                ],
+                "boost": 0.5
               },
               {
                 "group": "Credentials Vault",
+                "icon": "key",
                 "pages": [
                   "en/api-reference/endpoint/vault/vault",
                   "en/api-reference/endpoint/vault/vaultcreate",
                   "en/api-reference/endpoint/vault/vaultcertificate"
-                ]
+                ],
+                "boost": 0.5
               }
             ]
           },
@@ -457,7 +600,8 @@
                   "en/api-reference/endpoint/miner/tribunals-list"
                 ]
               }
-            ]
+            ],
+            "icon": "pickaxe"
           }
         ]
       }
@@ -523,5 +667,23 @@
       "source": "/en/cache-judit/on-demand",
       "destination": "/en/cache-judit/sync"
     }
-  ]
+  ],
+  "fonts": {
+    "heading": {
+      "family": "JetBrains Mono"
+    },
+    "body": {
+      "family": "Inter"
+    }
+  },
+  "background": {
+    "decoration": "grid"
+  },
+  "styling": {
+    "codeblocks": "dark",
+    "eyebrows": "breadcrumbs"
+  },
+  "search": {
+    "prompt": "Buscar / Search: CNJ, CPF, tracking, webhook..."
+  }
 }

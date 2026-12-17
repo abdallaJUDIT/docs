@@ -124,3 +124,93 @@ table th code {
     transition: none;
   }
 }
+
+/* ===== Visual "tech" ===== */
+
+/* Sidebar: títulos de grupo em mono, caixa alta e discretos, como um terminal/índice. */
+#sidebar-content h5,
+#sidebar-group-header {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Item ativo da sidebar com uma barra verde à esquerda. */
+#sidebar-content a[data-active="true"],
+#sidebar-content li[data-active="true"] > a {
+  box-shadow: inset 2px 0 0 #15BE62;
+}
+
+/* Cards: borda fina, cantos mais retos e brilho verde ao passar o mouse. */
+.card,
+[data-component-part="card"] {
+  border-radius: 0.5rem !important;
+  border: 1px solid rgba(21, 190, 98, 0.18) !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover,
+[data-component-part="card"]:hover {
+  border-color: rgba(21, 190, 98, 0.65) !important;
+  box-shadow: 0 0 0 1px rgba(21, 190, 98, 0.25), 0 8px 24px -12px rgba(21, 190, 98, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Blocos de código: borda verde sutil e cantos retos. */
+.code-block,
+[data-component-part="code-block-root"] {
+  border-radius: 0.5rem !important;
+  border: 1px solid rgba(21, 190, 98, 0.22) !important;
+}
+
+/* Código inline com cara de terminal. */
+:not(pre) > code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  border-radius: 0.25rem;
+}
+
+/* Títulos de página (h1) mono com leve brilho no escuro. */
+.dark h1 {
+  text-shadow: 0 0 24px rgba(21, 190, 98, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, [data-component-part="card"] { transition: none; }
+  .card:hover, [data-component-part="card"]:hover { transform: none; }
+}
+
+/* ===== Campo de busca ===== */
+#search-bar-entry,
+#search-bar-entry-mobile {
+  border-radius: 0.5rem !important;
+  border: 1px solid rgba(21, 190, 98, 0.25) !important;
+  background: rgba(21, 190, 98, 0.04) !important;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#search-bar-entry:hover,
+#search-bar-entry:focus-visible {
+  border-color: rgba(21, 190, 98, 0.7) !important;
+  box-shadow: 0 0 0 3px rgba(21, 190, 98, 0.15);
+}
+
+/* Atalho (Ctrl K) com cara de tecla. */
+#search-bar-entry kbd,
+#search-bar-entry [class*="kbd"] {
+  border: 1px solid rgba(21, 190, 98, 0.35);
+  border-radius: 0.25rem;
+  font-family: inherit;
+}
+
+/* Painel de resultados */
+#search-input {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[role="dialog"] [role="option"][aria-selected="true"],
+#search-dialog [aria-selected="true"] {
+  box-shadow: inset 2px 0 0 #15BE62;
+}

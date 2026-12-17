@@ -43,3 +43,10 @@ dist/
 *.xml
 
 api-reference-miner
+
+# local agent tooling
+.agents/
+.claude/
+.cursor/
+.mcp.json
+skills-lock.json

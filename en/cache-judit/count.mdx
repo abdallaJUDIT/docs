@@ -34,7 +34,7 @@ The **Lawsuits Count Synchronous Query** returns only the **total** of lawsuits 
 </CardGroup>
 
 <Note>
-To just check **whether** there is a lawsuit (boolean), use [`POST /lawsuits` with `page_size: 1`](/en/cache-judit/has-lawsuits). For the full lawsuit list, use [`POST /lawsuits` (Hot Storage)](/en/cache-judit/hotstorage).
+To just check **whether** there is a lawsuit (boolean), use `POST /lawsuits` with `page_size: 1`. For the full lawsuit list, use [`POST /lawsuits` (Hot Storage)](/en/cache-judit/hotstorage).
 </Note>
 
 ## Step 1: Create the query (POST)
@@ -298,7 +298,6 @@ Without filters, `total` brings **all** datalake lawsuits linked to the queried 
 
 ## Next steps
 
-* **[Has Lawsuits? (true/false)](/en/cache-judit/has-lawsuits)** — light boolean gate.
 * **[Hot Storage (full list)](/en/cache-judit/hotstorage)** — paginated listing.
 * **[Synthetic Aggregations](/en/cache-judit/cache-grouped)** — buckets per tribunal, class, phase, side.
 * **[Asynchronous query (Requests)](/en/requests/requests)** — fresh data from court.
