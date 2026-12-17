@@ -7,8 +7,8 @@
   "paths": {
     "/tracking": {
       "post": {
-        "summary": "Criação de monitoramento",
-        "description": "Endpoint para criar um novo monitoramento.\n\nO corpo da requisição define a configuração do monitoramento e o retorno traz o monitoramento criado.",
+        "summary": "Cria\u00e7\u00e3o de monitoramento",
+        "description": "Endpoint para criar um novo monitoramento.\n\nO corpo da requisi\u00e7\u00e3o define a configura\u00e7\u00e3o do monitoramento e o retorno traz o monitoramento criado.",
         "tags": [
           "Monitoramento"
         ],
@@ -80,7 +80,7 @@
       },
       "get": {
         "summary": "Listar monitoramentos",
-        "description": "Endpoint para listar os monitoramentos disponíveis\n \npara o usuário autenticado. Suporta filtros, \n\nordenação e paginação por meio dos parâmetros de consulta.",
+        "description": "Endpoint para listar os monitoramentos dispon\u00edveis\n \npara o usu\u00e1rio autenticado. Suporta filtros, \n\nordena\u00e7\u00e3o e pagina\u00e7\u00e3o por meio dos par\u00e2metros de consulta.",
         "tags": [
           "Monitoramento"
         ],
@@ -418,8 +418,8 @@
     },
     "/tracking/bulk": {
       "post": {
-        "summary": "Criação de monitoramento em lote",
-        "description": "Endpoint para criar vários trackings em\n \numa única requisição. O retorno separa os trackings\n \ncriados com sucesso e os itens que falharam durante\n\n a validação ou criação.",
+        "summary": "Cria\u00e7\u00e3o de monitoramento em lote",
+        "description": "Endpoint para criar v\u00e1rios trackings em\n \numa \u00fanica requisi\u00e7\u00e3o. O retorno separa os trackings\n \ncriados com sucesso e os itens que falharam durante\n\n a valida\u00e7\u00e3o ou cria\u00e7\u00e3o.",
         "tags": [
           "Monitoramento"
         ],
@@ -497,7 +497,7 @@
     "/tracking/{tracking_id}": {
       "patch": {
         "summary": "Atualizar monitoramento",
-        "description": "Endpoint para atualizar um tracking\n \nexistente pelo seu identificador. Retorna o estado\n \natualizado do tracking após a aplicação das alterações.",
+        "description": "Endpoint para atualizar um tracking\n \nexistente pelo seu identificador. Retorna o estado\n \natualizado do tracking ap\u00f3s a aplica\u00e7\u00e3o das altera\u00e7\u00f5es.",
         "tags": [
           "Monitoramento"
         ],
@@ -573,7 +573,7 @@
       },
       "get": {
         "summary": "Buscar monitoramento",
-        "description": "Endpoint para buscar um monitoramento\n \nespecífico pelo seu id (tracking_id). Retorna\n \nos detalhes completos do monitoramento quando encontrado.",
+        "description": "Endpoint para buscar um monitoramento\n \nespec\u00edfico pelo seu id (tracking_id). Retorna\n \nos detalhes completos do monitoramento quando encontrado.",
         "tags": [
           "Monitoramento"
         ],
@@ -640,7 +640,7 @@
       },
       "delete": {
         "summary": "Excluir monitoramento",
-        "description": "Endpoint para excluir logicamente um\n \nmonitoramento pelo seu identificador. Retorna o \n\nmonitoramento após a operação de exclusão.",
+        "description": "Endpoint para excluir logicamente um\n \nmonitoramento pelo seu identificador. Retorna o \n\nmonitoramento ap\u00f3s a opera\u00e7\u00e3o de exclus\u00e3o.",
         "tags": [
           "Monitoramento"
         ],
@@ -709,7 +709,7 @@
     "/tracking/{tracking_id}/pause": {
       "post": {
         "summary": "Pausar monitoramento",
-        "description": "Endpoint para pausar temporariamente \n\num monitoramento existente. Retorna o \n\nmonitoramento atualizado após a pausa.",
+        "description": "Endpoint para pausar temporariamente \n\num monitoramento existente. Retorna o \n\nmonitoramento atualizado ap\u00f3s a pausa.",
         "tags": [
           "Monitoramento"
         ],
@@ -778,7 +778,7 @@
     "/tracking/{tracking_id}/resume": {
       "post": {
         "summary": "Retomar monitoramento",
-        "description": "Endpoint para retomar um monitoramento\n\npreviamente pausado. Retorna o \n\nmonitoramento atualizado após a retomada.",
+        "description": "Endpoint para retomar um monitoramento\n\npreviamente pausado. Retorna o \n\nmonitoramento atualizado ap\u00f3s a retomada.",
         "tags": [
           "Tracking"
         ],
@@ -3371,7 +3371,7 @@
           },
           "search": {
             "type": "object",
-            "description": "Parâmetros de busca atualizáveis do monitoramento. Envie null em campos de filter, credential ou should_search_superior_instances para removê-los.",
+            "description": "Par\u00e2metros de busca atualiz\u00e1veis do monitoramento. Envie null em campos de filter, credential ou should_search_superior_instances para remov\u00ea-los.",
             "properties": {
               "search_params": {
                 "type": "object",
@@ -5885,365 +5885,6 @@
           "notification_emails",
           "tracked_items_count",
           "tracked_items_steps_count"
-        ]
-      },
-      "TrackedItem.Query.Get": {
-        "type": "object",
-        "properties": {
-          "tracking_id": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "tracked_side": {
-            "type": "string"
-          },
-          "tribunal_acronym": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "lawsuit_status": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "lawsuit_amount_gte": {
-            "type": "number"
-          },
-          "lawsuit_amount_lte": {
-            "type": "number"
-          },
-          "steps_count_gte": {
-            "type": "number"
-          },
-          "steps_count_lte": {
-            "type": "number"
-          },
-          "distribution_date_gte": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "distribution_date_lte": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "lest_step_date_gte": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "lest_step_date_lte": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "created_at_gte": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "created_at_lte": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updated_at_gte": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updated_at_lte": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "order": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string",
-              "enum": [
-                "asc",
-                "desc"
-              ]
-            }
-          },
-          "page": {
-            "default": 1,
-            "type": "number",
-            "minimum": 1
-          },
-          "page_size": {
-            "default": 10,
-            "type": "number",
-            "minimum": 5,
-            "maximum": 10000
-          }
-        },
-        "required": [
-          "page",
-          "page_size"
-        ]
-      },
-      "TrackedItem.Response.Get": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "type": "number"
-          },
-          "page_data": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "tracked_item_id": {
-                  "type": "string"
-                },
-                "tracking_id": {
-                  "type": "string"
-                },
-                "tracking_type": {
-                  "type": "string",
-                  "enum": [
-                    "cpf",
-                    "cnpj",
-                    "oab",
-                    "name",
-                    "rji",
-                    "lawsuit_cnj",
-                    "lawsuit_attachment",
-                    "execution_attachment",
-                    "custom"
-                  ]
-                },
-                "lawsuit_cnj": {
-                  "type": "string"
-                },
-                "tribunal_id": {
-                  "type": "string"
-                },
-                "communication_hash": {
-                  "type": "string"
-                },
-                "lawsuit_instance": {
-                  "type": "number"
-                },
-                "tribunal_acronym": {
-                  "type": "string"
-                },
-                "distribution_date": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "steps_count": {
-                  "type": "number"
-                },
-                "last_step_date": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "related_response_id": {
-                  "type": "string"
-                },
-                "lawsuit_name": {
-                  "type": "string"
-                },
-                "tracked_side": {
-                  "type": "string",
-                  "enum": [
-                    "Passive",
-                    "Active",
-                    "Interested",
-                    "Unknown"
-                  ]
-                },
-                "lawsuit_status": {
-                  "type": "string"
-                },
-                "lawsuit_amount": {
-                  "type": "number"
-                },
-                "created_at": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "updated_at": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "tags": {
-                  "type": "object",
-                  "additionalProperties": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "number"
-                      },
-                      {
-                        "type": "boolean"
-                      },
-                      {
-                        "type": "string",
-                        "format": "date-time"
-                      },
-                      {}
-                    ]
-                  }
-                }
-              },
-              "required": [
-                "tracked_item_id",
-                "tracking_id",
-                "tracking_type",
-                "lawsuit_cnj",
-                "lawsuit_instance",
-                "tribunal_acronym",
-                "distribution_date",
-                "steps_count",
-                "last_step_date",
-                "related_response_id"
-              ]
-            }
-          },
-          "page_count": {
-            "type": "number"
-          },
-          "all_count": {
-            "type": "number"
-          },
-          "all_pages_count": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "page",
-          "page_data",
-          "page_count",
-          "all_count",
-          "all_pages_count"
-        ]
-      },
-      "TrackedItemTrackedItemId.Params.Get": {
-        "type": "object",
-        "required": [
-          "tracked_item_id"
-        ],
-        "properties": {
-          "tracked_item_id": {
-            "type": "string"
-          }
-        }
-      },
-      "TrackedItemTrackedItemId.Response.Get": {
-        "type": "object",
-        "properties": {
-          "tracked_item_id": {
-            "type": "string"
-          },
-          "tracking_id": {
-            "type": "string"
-          },
-          "tracking_type": {
-            "type": "string",
-            "enum": [
-              "cpf",
-              "cnpj",
-              "oab",
-              "name",
-              "rji",
-              "lawsuit_cnj",
-              "lawsuit_attachment",
-              "execution_attachment",
-              "custom"
-            ]
-          },
-          "lawsuit_cnj": {
-            "type": "string"
-          },
-          "tribunal_id": {
-            "type": "string"
-          },
-          "communication_hash": {
-            "type": "string"
-          },
-          "lawsuit_instance": {
-            "type": "number"
-          },
-          "tribunal_acronym": {
-            "type": "string"
-          },
-          "distribution_date": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "steps_count": {
-            "type": "number"
-          },
-          "last_step_date": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "related_response_id": {
-            "type": "string"
-          },
-          "lawsuit_name": {
-            "type": "string"
-          },
-          "tracked_side": {
-            "type": "string",
-            "enum": [
-              "Passive",
-              "Active",
-              "Interested",
-              "Unknown"
-            ]
-          },
-          "lawsuit_status": {
-            "type": "string"
-          },
-          "lawsuit_amount": {
-            "type": "number"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "tags": {
-            "type": "object",
-            "additionalProperties": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                {}
-              ]
-            }
-          }
-        },
-        "required": [
-          "tracked_item_id",
-          "tracking_id",
-          "tracking_type",
-          "lawsuit_cnj",
-          "lawsuit_instance",
-          "tribunal_acronym",
-          "distribution_date",
-          "steps_count",
-          "last_step_date",
-          "related_response_id"
         ]
       },
       "TrackingTrackingIdTrigger.Params.Post": {
