@@ -52,7 +52,7 @@ window.addEventListener('resize',function(){dim=setup();});
 
 O **Monitoramento por Documento** detecta o **nascimento** de novos processos vinculados a um CPF, CNPJ ou OAB. Diferente do monitoramento por CNJ (que vigia atualizações em um processo conhecido), aqui você descobre processos que **ainda não existiam** quando você começou a monitorar.
 
-Para criar um monitoramento por documento, faça um `POST /tracking` com `search_type` igual a `cpf`, `cnpj` ou `oab`. Sempre que a Judit detectar um processo novo ajuizado, você recebe a notificação por webhook.
+Para criar um monitoramento por documento, faça um [`POST /tracking`](/api-reference/endpoint/tracking/create) com `search_type` igual a `cpf`, `cnpj` ou `oab`. Sempre que a Judit detectar um processo novo ajuizado, você recebe a notificação por webhook.
 
 <DocumentTrackingAnimation />
 
@@ -239,7 +239,7 @@ Em monitoramento o efeito é contínuo: um processo de homônimo que entre por i
 
 ## Consultando Seus Monitoramentos
 
-Para consultar todos os seus monitoramentos, você pode fazer uma solicitação GET para a rota `/tracking`. Esta rota aceita alguns parâmetros de consulta opcionais para paginar e filtrar os resultados:
+Para consultar todos os seus monitoramentos, você pode fazer uma solicitação GET para a rota [`/tracking`](/api-reference/endpoint/tracking/find-many). Esta rota aceita alguns parâmetros de consulta opcionais para paginar e filtrar os resultados:
 
 `page`: Define a página dos resultados que você deseja consultar.
 
@@ -325,7 +325,7 @@ A propriedade **request_id** só é criada a partir da primeira vez que o monito
 
 ## Atualizando um Monitoramento
 
-Para atualizar um monitoramento, você pode fazer uma solicitação PATCH para a rota `/tracking/{monitoramento}`, substituindo `{monitoramento}` pelo ID do monitoramento que você deseja atualizar.
+Para atualizar um monitoramento, você pode fazer uma solicitação PATCH para a rota [`/tracking/{monitoramento}`](/api-reference/endpoint/tracking/update), substituindo `{monitoramento}` pelo ID do monitoramento que você deseja atualizar.
 
 Esta rota aceita os seguintes campos opcionais para atualização do tracking: `notification_emails`, `callback_url` e o objeto `search.search_params` (apenas `filter`, `credential` e `public_search`). Qualquer outro campo — como `recurrence`, `tags`, `search_type` ou `search_key` — é rejeitado com erro `400`.
 
@@ -343,7 +343,7 @@ curl -X PATCH "https://tracking.production.judit.io/tracking/{monitoramento}" \
 
 ## Pausando um Monitoramento
 
-Para pausar um monitoramento, você pode fazer uma solicitação POST para a rota `/tracking/{monitoramento}/pause`, substituindo `{monitoramento}` pelo ID do monitoramento que você deseja pausar.
+Para pausar um monitoramento, você pode fazer uma solicitação POST para a rota [`/tracking/{monitoramento}/pause`](/api-reference/endpoint/tracking/pause), substituindo `{monitoramento}` pelo ID do monitoramento que você deseja pausar.
 
 Aqui está um exemplo de como pausar o monitoramento usando o curl:
 
@@ -383,7 +383,7 @@ Além da pausa manual, o monitoramento pode ser pausado automaticamente quando a
 
 ## Reativando um Monitoramento
 
-Para reativar um monitoramento pausado, você pode fazer uma solicitação POST para a rota `/tracking/{monitoramento}/resume`, substituindo `{monitoramento}` pelo ID do monitoramento que você deseja reativar.
+Para reativar um monitoramento pausado, você pode fazer uma solicitação POST para a rota [`/tracking/{monitoramento}/resume`](/api-reference/endpoint/tracking/resume), substituindo `{monitoramento}` pelo ID do monitoramento que você deseja reativar.
 
 Aqui está um exemplo de como reativar um monitoramento usando curl:
 
@@ -419,10 +419,10 @@ Aqui está um exemplo de retorno do monitoramento **ativo**:
 
 ## Deletando um Monitoramento
 
-Para deletar um monitoramento, você pode fazer uma solicitação DELETE para a rota `/tracking/{monitoramento}`, substituindo `{monitoramento}` pelo ID do monitoramento que você deseja excluir.
+Para deletar um monitoramento, você pode fazer uma solicitação DELETE para a rota [`/tracking/{monitoramento}`](/api-reference/endpoint/tracking/delete), substituindo `{monitoramento}` pelo ID do monitoramento que você deseja excluir.
 
 <Warning>
-A exclusão é **definitiva**: o tracker para de rodar imediatamente, suas execuções futuras são canceladas e o histórico de respostas vinculadas a ele permanece consultável apenas via `GET /responses` com o `origin_id` antigo. Se você só quer suspender temporariamente, use [Pausar](#pausando-um-monitoramento) e depois [Reativar](#reativando-um-monitoramento).
+A exclusão é **definitiva**: o tracker para de rodar imediatamente, suas execuções futuras são canceladas e o histórico de respostas vinculadas a ele permanece consultável apenas via [`GET /responses`](/api-reference/endpoint/responses/find-many) com o `origin_id` antigo. Se você só quer suspender temporariamente, use [Pausar](#pausando-um-monitoramento) e depois [Reativar](#reativando-um-monitoramento).
 </Warning>
 
 Aqui está um exemplo de como deletar um monitoramento usando curl:
@@ -851,7 +851,7 @@ Aqui está o retorno esperado:
 
 ## Consultando histórico de um monitoramento
 
-Para consultar o histórico de respostas geradas por um monitoramento específico, faça uma solicitação GET para a rota `/responses/tracking/{monitoramento}`, substituindo `{monitoramento}` pelo ID do monitoramento desejado.
+Para consultar o histórico de respostas geradas por um monitoramento específico, faça uma solicitação GET para a rota [`/responses/tracking/{monitoramento}`](/api-reference/endpoint/responses/find-by-origin), substituindo `{monitoramento}` pelo ID do monitoramento desejado.
 
 Você pode filtrar os resultados usando os parâmetros `created_at_gte` e `created_at_lte`, onde:
 

@@ -20,7 +20,7 @@ The **Hot Storage Synchronous Query** returns, in milliseconds, every lawsuit in
 <Warning>
 **Searching by lawsuit number (CNJ)?**
 
-This route is recommended for discovery by **CPF, CNPJ, OAB or Name**. For queries by **lawsuit number (CNJ)**, the datalake data may be stale — or the lawsuit may not even exist in our base yet. In that case, use the [Synchronous Lawsuit Query](/en/cache-judit/on-demand): in the same `POST /lawsuits`, it checks whether the datalake data is stale and, if so, refreshes it at the court. Outside that case, when you need the data straight from the court, use the [Asynchronous Lawsuit Query](/en/requests/requests) (`POST /requests`).
+This route is recommended for discovery by **CPF, CNPJ, OAB or Name**. For queries by **lawsuit number (CNJ)**, the datalake data may be stale — or the lawsuit may not even exist in our base yet. When you need fresh data from the court, use the [Asynchronous Lawsuit Query](/en/requests/requests) (`POST /requests`), which is the recommended path. Because the result is asynchronous, prefer receiving it via [webhook](/en/webhook/callbacks) instead of polling. The [Synchronous Lawsuit Query](/en/cache-judit/sync) by CNJ only reads the datalake: use it only if you need an immediate answer and can accept possibly stale data.
 </Warning>
 
 ## Synchronous vs. asynchronous — which one?
@@ -391,7 +391,7 @@ The response will be a JSON object with the data:
 
 ## Next steps
 
-- To **query a specific lawsuit by CNJ** with a freshness guarantee: [On-Demand Query](/en/cache-judit/on-demand).
+- To **query a specific lawsuit by CNJ** with fresh data from the court: [Asynchronous Lawsuit Query](/en/requests/requests) (prefer [webhook](/en/webhook/callbacks) over polling).
 - For **listing and filtering** with depth (advanced filters, side, classes): [Historical Query by document](/en/requests/request-document).
 - For **aggregation** (counts by court/area/phase): [Grouped Query](/en/cache-judit/cache-grouped).
 - To force **real-time read** at the court: [Asynchronous Query](/en/requests/requests).

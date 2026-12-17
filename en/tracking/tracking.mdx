@@ -57,7 +57,7 @@ window.addEventListener('resize',function(){dim=setup();});
 
 **Lawsuit Tracking** automatically follows a specific lawsuit by its CNJ number. You register the CNJ and Judit polls the court daily for you. Whenever something changes — new step, attachment or decision — you get the update via **webhook** or e-mail.
 
-To create a lawsuit tracking, send `POST /tracking` with `search.search_type: "lawsuit_cnj"`. The tracking runs in the background, within Judit's best concurrency window at the court: the first run happens within 24 hours of registration and then every day, since the recurrence is fixed at 1 day.
+To create a lawsuit tracking, send [`POST /tracking`](/en/api-reference/endpoint/tracking/create) with `search.search_type: "lawsuit_cnj"`. The tracking runs in the background, within Judit's best concurrency window at the court: the first run happens within 24 hours of registration and then every day, since the recurrence is fixed at 1 day.
 
 <TrackingAnimation />
 
@@ -200,7 +200,7 @@ After that, the tracking runs daily. The recurrence is fixed at 1 day (`recurren
 
 ## Updating a tracking
 
-To update a tracking, you can make a PATCH request to the `/tracking/{tracking}` route, replacing `{tracking}` with the ID of the tracking you want to update.
+To update a tracking, you can make a PATCH request to the [`/tracking/{tracking}`](/en/api-reference/endpoint/tracking/update) route, replacing `{tracking}` with the ID of the tracking you want to update.
 
 This route accepts the following optional fields for updating the tracking: `notification_emails`, `callback_url` and the `search.search_params` object (only `filter`, `credential` and `public_search`). Any other field — such as `recurrence`, `tags`, `search_type` or `search_key` — is rejected with a `400` error.
 
@@ -218,7 +218,7 @@ curl -X PATCH "https://tracking.production.judit.io/tracking/{tracking}" \
 
 ## Listing your trackings
 
-To list all your trackings, you can make a GET request to the `/tracking` route. This route accepts some optional query parameters for paginating and filtering the results:
+To list all your trackings, you can make a GET request to the [`/tracking`](/en/api-reference/endpoint/tracking/find-many) route. This route accepts some optional query parameters for paginating and filtering the results:
 
 `page`: Defines the page of results you want to query.
 
@@ -237,7 +237,589 @@ curl -X GET "https://tracking.production.judit.io/tracking?page=1&page_size=10" 
 -H "api-key: YOUR_API_KEY"
 ```
 
+## Querying the tracking response via polling
+
+### Request example (GET)
+
+<CodeGroup>
+```bash cURL
+curl --location 'https://requests.production.judit.io/responses?page_size=100&request_id=<request_id>' \
+  --header 'api-key: '"$JUDIT_API_KEY"
+```
+
+```javascript Node.js
+const res = await fetch(
+  `https://requests.production.judit.io/responses?page_size=100&request_id=${requestId}`,
+  { headers: { "api-key": process.env.JUDIT_API_KEY } }
+);
+const data = await res.json();
+console.log(data.page_data);
+```
+
+```php PHP
+<?php
+$ch = curl_init('https://requests.production.judit.io/responses?page_size=100&request_id=' . urlencode($requestId));
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_HTTPHEADER => ['api-key: ' . getenv('JUDIT_API_KEY')],
+]);
+echo curl_exec($ch);
+```
+
+```python Python
+import os, requests
+
+resp = requests.get(
+    "https://requests.production.judit.io/responses",
+    params={"request_id": request_id, "page_size": 100},
+    headers={"api-key": os.environ["JUDIT_API_KEY"]},
+    timeout=15,
+)
+print(resp.json())
+```
+
+```go Go
+package main
+
+import (
+    "fmt"
+    "io"
+    "net/http"
+    "net/url"
+    "os"
+)
+
+func main() {
+    requestID := "<request_id>"
+    base, _ := url.Parse("https://requests.production.judit.io/responses")
+    q := base.Query(); q.Set("request_id", requestID); q.Set("page_size", "100")
+    base.RawQuery = q.Encode()
+    req, _ := http.NewRequest("GET", base.String(), nil)
+    req.Header.Set("api-key", os.Getenv("JUDIT_API_KEY"))
+    res, _ := http.DefaultClient.Do(req)
+    defer res.Body.Close()
+    out, _ := io.ReadAll(res.Body); fmt.Println(string(out))
+}
+```
+</CodeGroup>
+
+### Response examples
+
+<Accordion title="See response examples (2 variants)">
+<CodeGroup>
+
+```json Simple response example (200 OK)
+{
+        "request_status": "completed",
+        "page": 1,
+        "page_count": 1,
+        "all_pages_count": 1,
+        "all_count": 1,
+        "page_data": [
+            {
+                "request_id": "03abbf28-822e-45a0-a22c-098fbe157aa4",
+                "response_id": "061c60b2-7fa9-4d20-87bb-1bedd31d5572",
+                "origin": "api",
+                "origin_id": "03abbf28-822e-45a0-a22c-098fbe157aa4",
+                "response_type": "lawsuit",
+                "response_data": {
+                    "code": "9999999-99.9999.9.99.9999",
+                    "justice": "8",
+                    "tribunal": "26",
+                    "instance": 1,
+                    "distribution_date": "2019-02-15T16:00:00.000Z",
+                    "judge": "Test user",
+                    "tribunal_acronym": "TJSP",
+                    "secrecy_level": 0,
+                    "tags": {
+                        "crawl_id": "a9b6820a-6c84-4db5-b4f4-2f1909aa3805",
+                        "dictionary_updated_at": "2025-08-13T18:43:48.143Z"
+                    },
+                    "subjects": [
+                        {
+                            "code": "",
+                            "name": "PAGAMENTO"
+                        }
+                    ],
+                    "classifications": [
+                        {
+                            "code": "7",
+                            "name": "PROCEDIMENTO COMUM CÍVEL"
+                        }
+                    ],
+                    "courts": [
+                        {
+                            "name": "1ª Vara Cível"
+                        }
+                    ],
+                    "parties": [
+                        {
+                            "main_document": "99999999999",
+                            "name": "User 2",
+                            "side": "Passive",
+                            "person_type": "Desconhecido",
+                            "documents": [
+                                {
+                                    "document": "99999999999",
+                                    "document_type": "cpf"
+                                }
+                            ],
+                            "lawyers": [
+                                {
+                                    "name": "User 3",
+                                    "documents": []
+                                }
+                            ]
+                        },
+                        {
+                            "main_document": "99999999999",
+                            "name": "User 4",
+                            "side": "Active",
+                            "person_type": "Desconhecido",
+                            "documents": [
+                                {
+                                    "document": "99999999999",
+                                    "document_type": "cnpj"
+                                }
+                            ],
+                            "lawyers": [
+                                {
+                                    "name": "User 5",
+                                    "documents": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "User 4",
+                            "side": "Active",
+                            "person_type": "Desconhecido",
+                            "documents": [],
+                            "lawyers": [
+                                {
+                                    "name": "User 5",
+                                    "documents": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "User 2",
+                            "side": "Passive",
+                            "person_type": "Desconhecido",
+                            "documents": [],
+                            "lawyers": [
+                                {
+                                    "name": "User 3",
+                                    "documents": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "User 5",
+                            "side": "Active",
+                            "person_type": "Advogado",
+                            "documents": []
+                        },
+                        {
+                            "name": "User 3",
+                            "side": "Passive",
+                            "person_type": "Advogado",
+                            "documents": []
+                        }
+                    ],
+                    "steps": [
+                        {
+                            "lawsuit_cnj": "9999999-99.9999.9.99.9999",
+                            "lawsuit_instance": 1,
+                            "step_date": "2019-07-16T00:00:00.000Z",
+                            "private": false,
+                            "tags": {
+                                "crawl_id": "36fc0ffd-98fa-4990-bd6f-6a82e5565119"
+                            },
+                            "step_id": "56174b2e",
+                            "content": "Início da Execução Juntado\n0003695-16.2019.8.26.0189 - Cumprimento de sentença",
+                            "steps_count": 32,
+                            "created_at": "2025-07-09T13:48:33.114Z",
+                            "updated_at": "2025-08-11T18:57:39.041Z"
+                        },
+                        {
+                            "lawsuit_cnj": "9999999-99.9999.9.99.9999",
+                            "lawsuit_instance": 1,
+                            "step_date": "2019-06-06T00:00:00.000Z",
+                            "private": false,
+                            "tags": {
+                                "crawl_id": "36fc0ffd-98fa-4990-bd6f-6a82e5565119"
+                            },
+                            "step_id": "939794b9",
+                            "content": "Arquivado Definitivamente",
+                            "created_at": "2025-07-09T13:48:33.114Z",
+                            "updated_at": "2025-08-11T18:57:39.041Z"
+                        },
+                        {
+                            "lawsuit_cnj": "9999999-99.9999.9.99.9999",
+                            "lawsuit_instance": 1,
+                            "step_date": "2019-06-06T00:00:00.000Z",
+                            "private": false,
+                            "tags": {
+                                "crawl_id": "36fc0ffd-98fa-4990-bd6f-6a82e5565119"
+                            },
+                            "step_id": "423978eb",
+                            "content": "Trânsito em Julgado às partes\nCertidão de trânsito em julgado e remessa ao arquivo geral",
+                            "created_at": "2025-07-09T13:48:33.114Z",
+                            "updated_at": "2025-08-11T18:57:39.041Z"
+                        }
+                    ],
+                    "attachments": [
+                        {
+                            "attachment_id": "60153051-1-1",
+                            "attachment_date": "2019-02-15T16:00:41.000Z",
+                            "attachment_name": "Petição (Outras)",
+                            "extension": "pdf",
+                            "status": "pending",
+                            "tags": {
+                                "crawl_id": "424cd251-3d1f-407e-9d17-cb61219545aa"
+                            },
+                            "user_data": null
+                        },
+                        {
+                            "attachment_id": "60153057-5-1",
+                            "attachment_date": "2019-02-15T16:00:42.000Z",
+                            "attachment_name": "Instrumento de Procuração",
+                            "extension": "pdf",
+                            "status": "pending",
+                            "tags": {
+                                "crawl_id": "424cd251-3d1f-407e-9d17-cb61219545aa"
+                            },
+                            "user_data": null
+                        },
+                        {
+                            "attachment_id": "60153061-6-1",
+                            "attachment_date": "2019-02-15T16:00:43.000Z",
+                            "attachment_name": "Guia",
+                            "extension": "pdf",
+                            "status": "pending",
+                            "tags": {
+                                "crawl_id": "424cd251-3d1f-407e-9d17-cb61219545aa"
+                            },
+                            "user_data": null
+                        },
+                        {
+                            "attachment_id": "60153064-7-1",
+                            "attachment_date": "2019-02-15T16:00:44.000Z",
+                            "attachment_name": "Guia",
+                            "extension": "pdf",
+                            "status": "pending",
+                            "tags": {
+                                "crawl_id": "424cd251-3d1f-407e-9d17-cb61219545aa"
+                            },
+                            "user_data": null
+                        }
+                    ],
+                    "related_lawsuits": [],
+                    "crawler": {
+                        "source_name": "JSaj - TJ - SP - Lawsuit - Auth - 1 instance",
+                        "crawl_id": "a9b6820a-6c84-4db5-b4f4-2f1909aa3805",
+                        "weight": 10,
+                        "updated_at": "2025-08-13T18:43:47.770Z"
+                    },
+                    "metadata": {},
+                    "county": "VARA JUIZADO ESP. CIVEL CRIM. DE FERNANDOPOLIS",
+                    "amount": 5798,
+                    "state": "SP",
+                    "city": "FERNANDOPOLIS",
+                    "justice_description": "JUSTIÇA ESTADUAL",
+                    "last_step": {
+                        "lawsuit_cnj": "9999999-99.9999.9.99.9999",
+                        "lawsuit_instance": 1,
+                        "step_date": "2019-07-16T00:00:00.000Z",
+                        "private": false,
+                        "tags": {
+                            "crawl_id": "a9b6820a-6c84-4db5-b4f4-2f1909aa3805"
+                        },
+                        "step_id": "56174b2e",
+                        "content": "Início da Execução Juntado\n0003695-16.2019.8.26.0189 - Cumprimento de sentença",
+                        "steps_count": 32
+                    },
+                    "phase": "Execução ou cumprimento",
+                    "status": "Ativo",
+                    "name": "User 4 X User 2",
+                    "created_at": "2025-08-13T18:43:51.016Z",
+                    "updated_at": "2025-08-13T18:43:51.016Z",
+                    "free_justice": false
+                },
+                "user_id": "7f8065a3-4891-428d-9456-dedfc12ff850",
+                "created_at": "2025-08-13T18:40:54.982Z",
+                "request_created_at": "2025-08-13T18:40:54.037Z",
+                "tags": {
+                    "debug": true,
+                    "dashboard_id": null,
+                    "cached_response": false,
+                    "cached": false
+                }
+            }
+        ]
+    }
+```
+
+```json Response example with attachment (200 OK)
+{
+        "request_status": "completed",
+        "page": 1,
+        "page_count": 1,
+        "all_pages_count": 1,
+        "all_count": 1,
+        "page_data": [
+            {
+                "request_id": "03abbf28-822e-45a0-a22c-098fbe157aa4",
+                "response_id": "061c60b2-7fa9-4d20-87bb-1bedd31d5572",
+                "origin": "api",
+                "origin_id": "03abbf28-822e-45a0-a22c-098fbe157aa4",
+                "response_type": "lawsuit",
+                "response_data": {
+                    "code": "9999999-99.9999.9.99.9999",
+                    "justice": "8",
+                    "tribunal": "26",
+                    "instance": 1,
+                    "distribution_date": "2019-02-15T16:00:00.000Z",
+                    "judge": "Test user",
+                    "tribunal_acronym": "TJSP",
+                    "secrecy_level": 0,
+                    "tags": {
+                        "crawl_id": "a9b6820a-6c84-4db5-b4f4-2f1909aa3805",
+                        "dictionary_updated_at": "2025-08-13T18:43:48.143Z"
+                    },
+                    "subjects": [
+                        {
+                            "code": "",
+                            "name": "PAGAMENTO"
+                        }
+                    ],
+                    "classifications": [
+                        {
+                            "code": "7",
+                            "name": "PROCEDIMENTO COMUM CÍVEL"
+                        }
+                    ],
+                    "courts": [
+                        {
+                            "name": "1ª Vara Cível"
+                        }
+                    ],
+                    "parties": [
+                        {
+                            "main_document": "99999999999",
+                            "name": "User 2",
+                            "side": "Passive",
+                            "person_type": "Desconhecido",
+                            "documents": [
+                                {
+                                    "document": "99999999999",
+                                    "document_type": "cpf"
+                                }
+                            ],
+                            "lawyers": [
+                                {
+                                    "name": "User 3",
+                                    "documents": []
+                                }
+                            ]
+                        },
+                        {
+                            "main_document": "99999999999",
+                            "name": "User 4",
+                            "side": "Active",
+                            "person_type": "Desconhecido",
+                            "documents": [
+                                {
+                                    "document": "99999999999",
+                                    "document_type": "cnpj"
+                                }
+                            ],
+                            "lawyers": [
+                                {
+                                    "name": "User 5",
+                                    "documents": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "User 4",
+                            "side": "Active",
+                            "person_type": "Desconhecido",
+                            "documents": [],
+                            "lawyers": [
+                                {
+                                    "name": "User 5",
+                                    "documents": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "User 2",
+                            "side": "Passive",
+                            "person_type": "Desconhecido",
+                            "documents": [],
+                            "lawyers": [
+                                {
+                                    "name": "User 3",
+                                    "documents": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "User 5",
+                            "side": "Active",
+                            "person_type": "Advogado",
+                            "documents": []
+                        },
+                        {
+                            "name": "User 3",
+                            "side": "Passive",
+                            "person_type": "Advogado",
+                            "documents": []
+                        }
+                    ],
+                    "steps": [
+                        {
+                            "lawsuit_cnj": "9999999-99.9999.9.99.9999",
+                            "lawsuit_instance": 1,
+                            "step_date": "2019-07-16T00:00:00.000Z",
+                            "private": false,
+                            "tags": {
+                                "crawl_id": "36fc0ffd-98fa-4990-bd6f-6a82e5565119"
+                            },
+                            "step_id": "56174b2e",
+                            "content": "Início da Execução Juntado\n0003695-16.2019.8.26.0189 - Cumprimento de sentença",
+                            "steps_count": 32,
+                            "created_at": "2025-07-09T13:48:33.114Z",
+                            "updated_at": "2025-08-11T18:57:39.041Z"
+                        },
+                        {
+                            "lawsuit_cnj": "9999999-99.9999.9.99.9999",
+                            "lawsuit_instance": 1,
+                            "step_date": "2019-06-06T00:00:00.000Z",
+                            "private": false,
+                            "tags": {
+                                "crawl_id": "36fc0ffd-98fa-4990-bd6f-6a82e5565119"
+                            },
+                            "step_id": "939794b9",
+                            "content": "Arquivado Definitivamente",
+                            "created_at": "2025-07-09T13:48:33.114Z",
+                            "updated_at": "2025-08-11T18:57:39.041Z"
+                        },
+                        {
+                            "lawsuit_cnj": "9999999-99.9999.9.99.9999",
+                            "lawsuit_instance": 1,
+                            "step_date": "2019-06-06T00:00:00.000Z",
+                            "private": false,
+                            "tags": {
+                                "crawl_id": "36fc0ffd-98fa-4990-bd6f-6a82e5565119"
+                            },
+                            "step_id": "423978eb",
+                            "content": "Trânsito em Julgado às partes\nCertidão de trânsito em julgado e remessa ao arquivo geral",
+                            "created_at": "2025-07-09T13:48:33.114Z",
+                            "updated_at": "2025-08-11T18:57:39.041Z"
+                        }
+                    ],
+                    "attachments": [
+                        {
+                            "attachment_id": "60153051-1-1",
+                            "attachment_date": "2019-02-15T16:00:41.000Z",
+                            "attachment_name": "Petição (Outras)",
+                            "extension": "pdf",
+                            "status": "done",
+                            "tags": {
+                                "crawl_id": "424cd251-3d1f-407e-9d17-cb61219545aa"
+                            },
+                            "user_data": null
+                        },
+                        {
+                            "attachment_id": "60153057-5-1",
+                            "attachment_date": "2019-02-15T16:00:42.000Z",
+                            "attachment_name": "Instrumento de Procuração",
+                            "extension": "pdf",
+                            "status": "done",
+                            "tags": {
+                                "crawl_id": "424cd251-3d1f-407e-9d17-cb61219545aa"
+                            },
+                            "user_data": null
+                        },
+                        {
+                            "attachment_id": "60153061-6-1",
+                            "attachment_date": "2019-02-15T16:00:43.000Z",
+                            "attachment_name": "Guia",
+                            "extension": "pdf",
+                            "status": "done",
+                            "tags": {
+                                "crawl_id": "424cd251-3d1f-407e-9d17-cb61219545aa"
+                            },
+                            "user_data": null
+                        },
+                        {
+                            "attachment_id": "60153064-7-1",
+                            "attachment_date": "2019-02-15T16:00:44.000Z",
+                            "attachment_name": "Guia",
+                            "extension": "pdf",
+                            "status": "done",
+                            "tags": {
+                                "crawl_id": "424cd251-3d1f-407e-9d17-cb61219545aa"
+                            },
+                            "user_data": null
+                        }
+                    ],
+                    "related_lawsuits": [],
+                    "crawler": {
+                        "source_name": "JSaj - TJ - SP - Lawsuit - Auth - 1 instance",
+                        "crawl_id": "a9b6820a-6c84-4db5-b4f4-2f1909aa3805",
+                        "weight": 10,
+                        "updated_at": "2025-08-13T18:43:47.770Z"
+                    },
+                    "metadata": {},
+                    "county": "VARA JUIZADO ESP. CIVEL CRIM. DE FERNANDOPOLIS",
+                    "amount": 5798,
+                    "state": "SP",
+                    "city": "FERNANDOPOLIS",
+                    "justice_description": "JUSTIÇA ESTADUAL",
+                    "last_step": {
+                        "lawsuit_cnj": "9999999-99.9999.9.99.9999",
+                        "lawsuit_instance": 1,
+                        "step_date": "2019-07-16T00:00:00.000Z",
+                        "private": false,
+                        "tags": {
+                            "crawl_id": "a9b6820a-6c84-4db5-b4f4-2f1909aa3805"
+                        },
+                        "step_id": "56174b2e",
+                        "content": "Início da Execução Juntado\n0003695-16.2019.8.26.0189 - Cumprimento de sentença",
+                        "steps_count": 32
+                    },
+                    "phase": "Execução ou cumprimento",
+                    "status": "Ativo",
+                    "name": "User 4 X User 2",
+                    "created_at": "2025-08-13T18:43:51.016Z",
+                    "updated_at": "2025-08-13T18:43:51.016Z",
+                    "free_justice": false
+                },
+                "user_id": "7f8065a3-4891-428d-9456-dedfc12ff850",
+                "created_at": "2025-08-13T18:40:54.982Z",
+                "request_created_at": "2025-08-13T18:40:54.037Z",
+                "tags": {
+                    "debug": true,
+                    "dashboard_id": null,
+                    "cached_response": false,
+                    "cached": false
+                }
+            }
+        ]
+    }
+```
+
+</CodeGroup>
+</Accordion>
+
 ## Webhook notification example for tracking
+
+<Info>
+*[Learn how to configure and receive Webhooks here](/en/webhook/callbacks)*
+</Info>
 
 **Note**: Every step will be notified via webhook containing the complete lawsuit, incrementing with the latest steps.
 
@@ -300,7 +882,7 @@ To register your webhook, contact the [support](https://api.whatsapp.com/send/?p
 
 ## Retrieving information about a tracking
 
-To retrieve all information about a specific tracking, you can make a GET request to the `/tracking/{tracking}` route, replacing `{tracking}` with the ID of the tracking you want to query.
+To retrieve all information about a specific tracking, you can make a GET request to the [`/tracking/{tracking}`](/en/api-reference/endpoint/tracking/find-one) route, replacing `{tracking}` with the ID of the tracking you want to query.
 
 Here is an example of how to do this using curl:
 
@@ -663,7 +1245,7 @@ Here is the expected response:
 </Accordion>
 ## Pausing a tracking
 
-To pause a tracking, you can make a POST request to the `/tracking/{tracking}/pause` route, replacing `{tracking}` with the ID of the tracking you want to pause.
+To pause a tracking, you can make a POST request to the [`/tracking/{tracking}/pause`](/en/api-reference/endpoint/tracking/pause) route, replacing `{tracking}` with the ID of the tracking you want to pause.
 
 Here is an example of how to pause the tracking using curl:
 
@@ -718,7 +1300,7 @@ When your company reaches its consumption cap (`max_consumption`) or runs out of
 Only types billed per item are paused by the cap or the balance: document, public document, communication and custom trackings. All other types keep running.
 </Note>
 
-Reactivation is manual: buy additional credits and call the `/tracking/{tracking}/resume` route for each paused tracking. On resume, `tags.pause_reason` is removed. To list paused trackings, use `GET /tracking?status=paused`.
+Reactivation is manual: buy additional credits and call the [`/tracking/{tracking}/resume`](/en/api-reference/endpoint/tracking/resume) route for each paused tracking. On resume, `tags.pause_reason` is removed. To list paused trackings, use `GET /tracking?status=paused`.
 
 ## Resuming a tracking
 
@@ -758,7 +1340,7 @@ Here is an example of an **active** tracking response:
 
 ## Deleting a tracking
 
-To delete a tracking, send a DELETE request to the `/tracking/{tracking_id}` route, replacing `{tracking_id}` with the ID of the tracking you want to remove.
+To delete a tracking, send a DELETE request to the [`/tracking/{tracking_id}`](/en/api-reference/endpoint/tracking/delete) route, replacing `{tracking_id}` with the ID of the tracking you want to remove.
 
 <Warning>
 Deletion is **permanent**: the tracker stops running immediately, future executions are cancelled, and the history of responses tied to it remains queryable only through [`GET /responses`](/en/api-reference/endpoint/responses/find-many) using the old `origin_id`. If you only need to suspend it temporarily, use [Pause](#pausing-a-tracking) and later [Resume](#resuming-a-tracking).

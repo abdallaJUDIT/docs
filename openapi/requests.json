@@ -532,8 +532,8 @@
     },
     "/requests/{request_id}": {
       "delete": {
-        "summary": "Excluir requisição (soft delete)",
-        "description": "Endpoint para excluir uma requisição. \n\nA exclusão é feita por soft delete: a requisição não é \n\nremovida do banco, mas marcada como excluída. \n\nRequisições excluídas não aparecem mais nas listagens \n\ne não podem ser recuperadas.",
+        "summary": "Excluir requisição",
+        "description": "Endpoint para excluir uma requisição pelo seu id. Requisições excluídas não aparecem mais nas listagens e não podem ser recuperadas.\n\nImportante: mesmo após a exclusão, a consulta continua sendo bilhetada normalmente.",
         "tags": [
           "Requisições"
         ],

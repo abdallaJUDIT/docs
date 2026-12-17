@@ -44,16 +44,12 @@
 - DELETE /tracking/{tracking_id} — Excluir
 - POST /tracking/{tracking_id}/pause — Pausar
 - POST /tracking/{tracking_id}/resume — Retomar
-- GET /tracked-item — Listar itens
-- GET /tracked-item/{tracked_item_id} — Buscar item
 
 ### lawsuits.production.judit.io
 - POST /entities — Dados cadastrais (CPF/CNPJ/Nome)
 - POST /lawsuits — Buscar processos no datalake (síncrono)
-- GET /lawsuits/{lawsuit_cnj} — Buscar único processo
 - POST /lawsuits/count — Contagem de processos
 - POST /lawsuits/synthetic — Agregações sintéticas (por tribunal/classe/área/etc.)
-- POST /steps/count — Contagem de andamentos por CNJ
 - GET /lawsuits/{lawsuit_cnj}/{instance}/consolidated — Download consolidado dos anexos do processo
 - GET /warrants/{lawsuit_cnj}/attachments/{attachment_id} — Download de anexo de mandado
 - GET /transfer-file — Listar transferências
@@ -97,11 +93,11 @@ Em consultas processuais e históricas, a resposta carrega o campo `cached_respo
 - Visão geral: https://docs.judit.io/
 - Quickstart: https://docs.judit.io/introduction/quickstart
 - Autenticação: https://docs.judit.io/introduction/authentication
-- Consulta processual (assíncrona): https://docs.judit.io/requests/requests
+- Consulta processual por CNJ (assíncrona, caminho recomendado para dado atualizado no tribunal; prefira webhook a polling): https://docs.judit.io/requests/requests
 - Consulta histórica por documento: https://docs.judit.io/requests/request-document
 - Consulta customizada: https://docs.judit.io/requests/custom-search
 - Hot Storage (síncrona): https://docs.judit.io/cache-judit/hotstorage
-- Consulta processual síncrona (On-Demand por CNJ): https://docs.judit.io/cache-judit/on-demand
+- Consulta processual síncrona por CNJ (só datalake, resposta imediata, dado pode estar desatualizado; para dado atualizado use a assíncrona): https://docs.judit.io/cache-judit/sync
 - Quantidade de processos (síncrona): https://docs.judit.io/cache-judit/count
 - Consulta agrupada: https://docs.judit.io/cache-judit/cache-grouped
 - Monitoramento processual: https://docs.judit.io/tracking/tracking

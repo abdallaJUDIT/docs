@@ -1,22 +1,22 @@
 ---
 title: "Synchronous Lawsuit Query"
-sidebarTitle: "Real-time case status inquiry"
-description: "Query a specific lawsuit by CNJ number with a freshness guarantee at the court, without leaving the synchronous flow. Control the trigger and staleness window with search.on_demand and search.cache_ttl_in_days."
-keywords: ["on-demand", "lawsuit query", "lawsuit_cnj", "synchronous", "cache_ttl_in_days", "real-time court"]
+sidebarTitle: "Synchronous lawsuit query"
+description: "Query a specific lawsuit by CNJ number directly from the JUDIT datalake with an immediate synchronous response."
+keywords: ["lawsuit query", "lawsuit_cnj", "synchronous", "datalake", "cache", "CNJ"]
 icon: "bolt"
 ---
 
 import { EndpointBadges } from '/snippets/badges.mdx';
 
 <Warning>
-**Why this route exists**
+**When to use this route vs. Asynchronous Query**
 
-The [Synchronous Datalake Query](/en/cache-judit/hotstorage) is recommended for searches by **CPF, CNPJ, OAB or Name** — that is, to discover which lawsuits are linked to a person or company. For queries by **lawsuit number (CNJ)**, the datalake data may be stale (or the lawsuit may not exist in our base yet), so that search alone **is not recommended** when you need a freshness guarantee on a specific lawsuit.
+The **Synchronous Lawsuit Query** looks up a specific lawsuit by its **CNJ number** directly in the **JUDIT datalake**, with an immediate response. Because the data comes from our database, the lawsuit may not exist in the datalake yet or may not reflect a movement just published at the court.
 
-The **On-Demand Query** solves exactly that: within the same synchronous `POST`, it can trigger a real-time extraction at the court when the lawsuit is missing or stale in our base, according to the rules you configure.
+When you need a **fresh extraction directly from the court**, attachments, AI summary, or monitoring, use the [Asynchronous Query](/en/requests/requests), which is the recommended path. Because the result is asynchronous, prefer receiving it via [webhook](/en/webhook/callbacks) instead of polling.
 </Warning>
 
-The On-Demand Query uses the **same endpoint** as the [Synchronous Datalake Query](/en/cache-judit/hotstorage) — `POST /lawsuits` — searching with `search_type: "lawsuit_cnj"`. The difference is two new parameters, `search.on_demand` and `search.cache_ttl_in_days`, which decide whether it's worth going to the court before responding.
+The Synchronous Lawsuit Query uses the **same endpoint** as the [Synchronous Datalake Query](/en/cache-judit/hotstorage) — `POST /lawsuits` — searching with `search_type: "lawsuit_cnj"`.
 
 <EndpointBadges auth billing="billable" flow="sync" />
 
@@ -26,40 +26,17 @@ The On-Demand Query uses the **same endpoint** as the [Synchronous Datalake Quer
 | :--- | :--- | :--- | :--- |
 | `search.search_type` | string | **Yes** | Use `"lawsuit_cnj"` to identify the lawsuit by its CNJ number. |
 | `search.search_key` | string | **Yes** | Lawsuit number in CNJ format (e.g. `"9999999-99.9999.9.99.9999"`). |
-| `search.on_demand` | boolean | No | If `true`, may trigger a court query based on how stale the lawsuit is in our base (or its absence). |
-| `search.cache_ttl_in_days` | integer (> 0) | No | Acceptable staleness rate, in days. Only takes effect if `on_demand: true`. See the rules below. |
-
-<Warning>
-**`cache_ttl_in_days` only works with `on_demand: true`**
-
-Without it, whether we go to the court depends only on the lawsuit existing or not in our base — not on how old it is.
-</Warning>
-
-### Court trigger rules
-
-<CardGroup cols={2}>
-  <Card title="on_demand: true, no cache_ttl_in_days" icon="magnifying-glass">
-    We only go to the court if the lawsuit number is **not found** in our database.
-  </Card>
-  <Card title="on_demand: true, with cache_ttl_in_days" icon="clock-rotate-left">
-    If the lawsuit's last update is **less** than the given number of days old, we respond straight from the datalake (no court call). If it's **older** — or the lawsuit doesn't exist in the base — we trigger a real-time extraction.
-  </Card>
-</CardGroup>
 
 ### Request example
 
-```json On-demand query by CNJ
+```json Synchronous query by CNJ
 {
     "search": {
         "search_key": "9999999-99.9999.9.99.9999",
-        "search_type": "lawsuit_cnj",
-        "on_demand": true,
-        "cache_ttl_in_days": 1
+        "search_type": "lawsuit_cnj"
     }
 }
 ```
-
-In the example above: if lawsuit `9999999-99.9999.9.99.9999` was updated in our base less than 1 day ago, the response comes from the datalake. Otherwise, we trigger a court extraction before responding.
 
 ### Request example (POST)
 
@@ -69,13 +46,10 @@ curl --request POST \
   --url 'https://lawsuits.production.judit.io/lawsuits' \
   --header 'Content-Type: application/json' \
   --header 'api-key: '"$JUDIT_API_KEY" \
-  --max-time 180 \
   --data '{
     "search": {
       "search_key": "9999999-99.9999.9.99.9999",
-      "search_type": "lawsuit_cnj",
-      "on_demand": true,
-      "cache_ttl_in_days": 1
+      "search_type": "lawsuit_cnj"
     }
   }'
 ```
@@ -93,11 +67,9 @@ resp = requests.post(
         "search": {
             "search_key": "9999999-99.9999.9.99.9999",
             "search_type": "lawsuit_cnj",
-            "on_demand": True,
-            "cache_ttl_in_days": 1,
         },
     },
-    timeout=180,  # up to 3 minutes when the court is triggered
+    timeout=30,
 )
 resp.raise_for_status()
 print(resp.json())
@@ -114,33 +86,25 @@ const res = await fetch("https://lawsuits.production.judit.io/lawsuits", {
     search: {
       search_key: "9999999-99.9999.9.99.9999",
       search_type: "lawsuit_cnj",
-      on_demand: true,
-      cache_ttl_in_days: 1,
     },
   }),
-  signal: AbortSignal.timeout(180_000), // up to 3 minutes
+  signal: AbortSignal.timeout(30_000),
 });
 console.log(await res.json());
 ```
 </CodeGroup>
-
-<Warning>
-**Adjust your HTTP client's timeout**
-
-When a court extraction is triggered, the response can take up to **3 minutes**. If your client's timeout is shorter (many libraries default to 10-30s), the connection will be closed before the response arrives. Explicitly set a timeout of at least 180 seconds for this route.
-</Warning>
 
 ## Reading the response
 
 <Warning>
 **Small difference from Hot Storage**
 
-The response follows the same pattern as the [Synchronous Datalake Query](/en/cache-judit/hotstorage) — `has_lawsuits` + `request_id` — but the list of lawsuits comes in the **`lawsuits`** field (instead of `response_data`). There is no field indicating whether the data came from cache or from a fresh court extraction; if your application needs that, use the [Asynchronous Query](/en/requests/requests), which exposes `cached_response`.
+The response follows the same pattern as the [Synchronous Datalake Query](/en/cache-judit/hotstorage) — `has_lawsuits` + `request_id` — but the list of lawsuits comes in the **`lawsuits`** field (instead of `response_data`).
 </Warning>
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `has_lawsuits` | boolean | `true` if the lawsuit was found (in cache or after the on-demand extraction). |
+| `has_lawsuits` | boolean | `true` if the lawsuit was found in the datalake. |
 | `request_id` | string | Unique query identifier — useful for auditing. |
 | `lawsuits` | array | Lawsuits found for the searched CNJ. Usually one item per instance — each item follows the [Lawsuit Schema](/en/schemas/lawsuit-object). |
 
@@ -306,32 +270,31 @@ If any instance of the lawsuit is under secrecy, the corresponding item in `laws
 
 ## When to use
 
-| | Hot Storage (pure cache) | **On-Demand** (this page) | Asynchronous (`/requests`) |
+| | Hot Storage (by document/name) | **Synchronous Lawsuit Query** (this page) | Asynchronous (`/requests`) |
 | :--- | :--- | :--- | :--- |
 | **Search by** | CPF, CNPJ, OAB, Name | Lawsuit number (CNJ) | Lawsuit number (CNJ) |
-| **Latency** | Milliseconds | Milliseconds to 3 minutes | Seconds to minutes (polling/webhook) |
-| **Goes to the court?** | Never | Conditional (`cache_ttl_in_days`) | Always, respecting 1 extraction/day per lawsuit |
-| **`with_attachments` / `judit_ia`** | Not supported | Not documented for this route | Yes |
-| **Best for** | Discovering judicial exposure for a person/company | One-off lookup of a single lawsuit with a freshness guarantee, no polling to manage | Full extraction, attachments, AI summary, monitoring |
+| **Latency** | Milliseconds | Milliseconds | Seconds to minutes (polling/webhook) |
+| **Goes to the court?** | Never | For court queries, use [Asynchronous](/en/requests/requests) | Always, respecting 1 extraction/day per lawsuit |
+| **`with_attachments` / `judit_ia`** | Not supported | Not supported | Yes |
+| **Best for** | Discovering judicial exposure for a person/company | Fast lookup of a single lawsuit already in the datalake | Fresh court extraction, attachments, AI summary, monitoring |
 
 <Warning>
 **Billing**
 
-Every request sent is counted and billed normally, per contract. When the response requires a court visit (fresh extraction), the cost is the same as an [Asynchronous Query](/requests/requests).
+Every request sent is counted and billed normally, per contract.
 </Warning>
 
 ## Common errors
 
 | HTTP | When it happens | How to handle |
 | :--- | :--- | :--- |
-| `400` | Invalid `search_type`, `search_key` or `cache_ttl_in_days` (e.g. `cache_ttl_in_days` less than or equal to zero). | Validate the payload before sending. |
+| `400` | Invalid `search_type` or `search_key`. | Validate the payload before sending. |
 | `401` | API Key missing or invalid. | Check the `api-key` header. |
-| `404` | Lawsuit not found, even after the on-demand attempt. | Treated as `has_lawsuits: false` — not necessarily an error. |
+| `404` | Lawsuit not found in the datalake. | Treated as `has_lawsuits: false` — if you need to query the court directly, use the [Asynchronous Query](/en/requests/requests). |
 | `429` | Rate limit exceeded (180 req/min). | Implement **exponential backoff** reading `X-RateLimit-Reset`. |
-| — | Client timeout before 3 minutes. | Increase the HTTP client timeout to at least 180 seconds for this route. |
 
 ## Next steps
 
 - To discover lawsuits linked to a person or company (without a CNJ in hand): [Synchronous Datalake Query](/en/cache-judit/hotstorage).
-- For full extraction with attachments, AI and continuous monitoring: [Asynchronous Query](/en/requests/requests).
+- For fresh court extraction with attachments, AI and continuous monitoring: [Asynchronous Query](/en/requests/requests).
 - Full response structure: [Lawsuit Schema](/en/schemas/lawsuit-object).

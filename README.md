@@ -1,23 +1,23 @@
-# Page
+# Judit API — Documentação
 
-Mintlify Starter Kit
-Click on Use this template to copy the Mintlify starter kit. The starter kit contains examples including
+Repositório oficial da documentação da **Judit API** (`https://docs.judit.io`), construído com [Mintlify](https://mintlify.com).
 
-Guide pages
-Navigation
-Customizations
-API Reference pages
-Use of popular components
-Development
-Install the Mintlify CLI to preview the documentation changes locally. To install, use the following command
+## Rodar localmente
 
-npm i -g mintlify
-Run the following command at the root of your documentation (where mint.json is)
+```bash
+npx mint dev
+```
 
-mintlify dev
-Publishing Changes
-Install our Github App to auto propagate changes from your repo to your deployment. Changes will be deployed to production automatically after pushing to the default branch. Find the link to install on your dashboard.
+Para validar links internos antes de abrir PR:
 
-Troubleshooting
-Mintlify dev isn't running - Run mintlify install it'll re-install dependencies.
-Page loads as a 404 - Make sure you are running in a folder with mint.json
+```bash
+npx mint broken-links
+```
+
+## Estrutura do repositório
+
+- `docs.json` — configuração do Mintlify, navegação (`pt-BR` e `en`) e lista de specs OpenAPI.
+- `openapi/` — especificações OpenAPI dos serviços (`requests.json`, `tracking.json`, `lawsuits.json`, `vault.json`, `miner.yaml`).
+- Páginas em **português (`pt-BR`)** — ficam na raiz do repositório (ex.: `introduction/`, `requests/`, `cache-judit/`, `tracking/`, `file-transfer/`, `api-reference/endpoint/`).
+- Páginas em **inglês (`en`)** — espelho da estrutura em `en/` (ex.: `en/tracking/`, `en/api-reference/endpoint/`).
+- `snippets/` — componentes e trechos MDX reutilizáveis.

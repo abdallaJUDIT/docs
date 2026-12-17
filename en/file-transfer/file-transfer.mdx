@@ -41,7 +41,7 @@ api-key: YOUR_API_KEY
 
 ## List available files
 
-### `GET /transfer-file`
+### [`GET /transfer-file`](/en/api-reference/endpoint/file-transfer/find-many)
 
 Returns a paginated list of files available for the authenticated user's company.
 
@@ -108,7 +108,7 @@ curl -H "api-key: YOUR_API_KEY" \
 
 ## Get the download URL
 
-### `GET /transfer-file/:transfer_file_id`
+### [`GET /transfer-file/:transfer_file_id`](/en/api-reference/endpoint/file-transfer/find-one)
 
 Returns the file's metadata and a pre-signed AWS URL for download (valid for 5 minutes).
 
@@ -142,7 +142,7 @@ curl -H "api-key: YOUR_API_KEY" \
 
 ## Update a file's status
 
-### `PATCH /transfer-file/:transfer_file_id`
+### [`PATCH /transfer-file/:transfer_file_id`](/en/api-reference/endpoint/file-transfer/update)
 
 Lets you mark the file as `downloaded` or `error` after attempting to use it.
 
