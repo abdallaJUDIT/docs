@@ -34,7 +34,7 @@
             "groups": [
               {
                 "group": "Primeiros Passos",
-                "icon": "play",
+                "icon": "flag",
                 "pages": [
                   "introduction/introduction",
                   "introduction/quickstart",
@@ -324,7 +324,7 @@
             "groups": [
               {
                 "group": "Getting Started",
-                "icon": "play",
+                "icon": "flag",
                 "pages": [
                   "en/introduction/introduction",
                   "en/introduction/quickstart",
