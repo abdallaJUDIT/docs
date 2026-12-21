@@ -2245,6 +2245,13 @@
                   "items": {
                     "type": "object",
                     "properties": {
+                      "searched": {
+                        "type": "boolean",
+                        "enum": [
+                          true
+                        ],
+                        "description": "Vem `true` na parte que corresponde a um documento pesquisado numa consulta com `with_partners`. Nas demais partes o campo não aparece."
+                      },
                       "entity_id": {
                         "type": "string"
                       },
@@ -3275,6 +3282,100 @@
                 "steps"
               ]
             }
+          },
+          "partners_search": {
+            "type": "object",
+            "description": "Resumo da consulta com sócios. Só aparece quando a requisição envia `with_partners: true`.",
+            "properties": {
+              "registration_request_id": {
+                "type": "string",
+                "description": "Identificador da consulta de dados cadastrais usada para identificar os sócios."
+              },
+              "registration_status": {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "not_found"
+                ],
+                "description": "`found` quando a empresa foi localizada no cadastro. Com `not_found`, só a empresa é pesquisada."
+              },
+              "documents": {
+                "type": "array",
+                "description": "Um item para a empresa e um para cada sócio do quadro societário.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "company",
+                        "partner",
+                        "owner"
+                      ],
+                      "description": "`company` é a empresa consultada, `partner` é um sócio e `owner` é o titular de empresário individual."
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Nome do sócio ou titular, como consta no quadro societário."
+                    },
+                    "search_type": {
+                      "type": "string",
+                      "enum": [
+                        "cpf",
+                        "cnpj"
+                      ]
+                    },
+                    "search_key": {
+                      "type": "string",
+                      "description": "Documento pesquisado, sem pontuação. Em sócio não identificado, o documento mascarado como consta na Receita Federal."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "Identificador da busca desse documento. Só aparece quando o documento foi pesquisado."
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "searched",
+                        "unresolved",
+                        "privacy_restricted"
+                      ],
+                      "description": "`searched`: documento pesquisado. `unresolved`: não foi possível chegar ao documento do sócio. `privacy_restricted`: sócio com restrição de privacidade."
+                    },
+                    "reason": {
+                      "type": "string",
+                      "enum": [
+                        "no_match",
+                        "ambiguous",
+                        "timeout",
+                        "no_document"
+                      ],
+                      "description": "Motivo de o sócio não ter sido identificado. Só aparece com `status` `unresolved`."
+                    },
+                    "lawsuits_count": {
+                      "type": "number",
+                      "description": "Quantos processos a busca desse documento encontrou."
+                    }
+                  },
+                  "required": [
+                    "role",
+                    "status"
+                  ]
+                }
+              },
+              "truncated": {
+                "type": "boolean",
+                "enum": [
+                  true
+                ],
+                "description": "Vem `true` quando o quadro societário passa de 1.000 sócios e só os 1.000 primeiros foram considerados."
+              }
+            },
+            "required": [
+              "registration_request_id",
+              "registration_status",
+              "documents"
+            ]
           }
         },
         "required": [
@@ -3550,6 +3651,10 @@
               "search_type",
               "search_key"
             ]
+          },
+          "with_partners": {
+            "type": "boolean",
+            "description": "Quando `true`, busca também os processos dos sócios do CNPJ consultado e devolve tudo na mesma resposta. Só vale com `search_type` `cnpj`."
           }
         },
         "required": [
