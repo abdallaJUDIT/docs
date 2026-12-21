@@ -1,0 +1,310 @@
+---
+title: "Search Lawsuits for a Company and Its Partners: Synchronous Query with Partners"
+sidebarTitle: "Query with partners"
+description: "Get, in a single synchronous call, the lawsuits of a company and of all its partners. Send the CNPJ with with_partners and receive the consolidated lawsuits, with the searched party flagged in each one."
+keywords: ["with_partners", "partners", "shareholders", "QSA", "partner lawsuits", "kyc", "kyb", "due diligence", "CNPJ", "synchronous", "hot storage", "datalake"]
+icon: "users"
+---
+
+import { EndpointBadges } from '/snippets/badges.mdx';
+
+import CnpjAlphaInfo from '/snippets/cnpj-alphanumeric-en.mdx';
+
+
+<CnpjAlphaInfo />
+
+The **Query with Partners** returns, in a single call, the lawsuits of a company and the lawsuits of each of its partners. It uses the **same endpoint** as the [Hot Storage Synchronous Query](/en/cache-judit/hotstorage), `POST /lawsuits`, with one extra parameter: `with_partners: true`.
+
+<EndpointBadges auth billing="billable" flow="sync" />
+
+## When to use
+
+<CardGroup cols={2}>
+  <Card title="KYC and KYB" icon="id-card">
+    Assess the judicial exposure of the company and of the people behind it in the same onboarding step.
+  </Card>
+  <Card title="Credit and due diligence" icon="scale-balanced">
+    See the partners' lawsuits without building one query per person on your side.
+  </Card>
+</CardGroup>
+
+## How it works
+
+<Steps>
+  <Step title="You send the CNPJ">
+    The request is the same as the query by CNPJ, with `with_partners: true`.
+  </Step>
+  <Step title="JUDIT identifies the partners">
+    Partners come from the company's partner list (QSA) at the Brazilian Federal Revenue (Receita Federal). For a sole proprietor (empresário individual), the owner is searched instead of partners.
+  </Step>
+  <Step title="Each document is searched in the datalake">
+    The company and each identified partner have their lawsuits searched, with the same filters as the request.
+  </Step>
+  <Step title="You receive a single response">
+    Lawsuits come back in a single list, without repetition, and each lawsuit shows which of its parties was searched.
+  </Step>
+</Steps>
+
+## Step 1: Send the query (POST)
+
+`POST https://lawsuits.production.judit.io/lawsuits`
+
+```json Query with partners
+{
+    "search": {
+        "search_type": "cnpj",
+        "search_key": "99.999.999/0001-99"
+    },
+    "with_partners": true
+}
+```
+
+### Payload parameters
+
+| Parameter | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `search.search_type` | string | **Yes** | Must be `"cnpj"`. The query with partners is not available for other search types. |
+| `search.search_key` | string | **Yes** | The company's CNPJ, with or without punctuation. |
+| `with_partners` | boolean | **Yes** | Send `true` to include the partners. Without the parameter, the route behaves like the [query by document](/en/cache-judit/hotstorage). |
+| `search.search_params.filter` | object | No | Structural filters (court, amount, classes, parties, dates). They apply to the company search and to each partner search. |
+
+### Request example (POST)
+
+<CodeGroup>
+```bash cURL
+curl --request POST \
+  --url 'https://lawsuits.production.judit.io/lawsuits' \
+  --header 'Content-Type: application/json' \
+  --header 'api-key: '"$JUDIT_API_KEY" \
+  --max-time 60 \
+  --data '{
+    "search": {
+      "search_type": "cnpj",
+      "search_key": "99.999.999/0001-99"
+    },
+    "with_partners": true
+  }'
+```
+
+```python Python
+import os, requests
+
+resp = requests.post(
+    "https://lawsuits.production.judit.io/lawsuits",
+    headers={
+        "api-key": os.environ["JUDIT_API_KEY"],
+        "Content-Type": "application/json",
+    },
+    json={
+        "search": {"search_type": "cnpj", "search_key": "99.999.999/0001-99"},
+        "with_partners": True,
+    },
+    timeout=60,
+)
+resp.raise_for_status()
+data = resp.json()
+
+for document in data["partners_search"]["documents"]:
+    print(document["role"], document["status"], document.get("lawsuits_count"))
+```
+
+```javascript Node.js
+const res = await fetch("https://lawsuits.production.judit.io/lawsuits", {
+  method: "POST",
+  headers: {
+    "api-key": process.env.JUDIT_API_KEY,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    search: { search_type: "cnpj", search_key: "99.999.999/0001-99" },
+    with_partners: true,
+  }),
+  signal: AbortSignal.timeout(60_000),
+});
+const data = await res.json();
+
+for (const document of data.partners_search.documents) {
+  console.log(document.role, document.status, document.lawsuits_count);
+}
+```
+</CodeGroup>
+
+## Step 2: Read the response
+
+The response comes **in the body of the same POST**.
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `has_lawsuits` | boolean | `true` if any lawsuit was found, for the company or for a partner. |
+| `request_id` | string | Identifier of the company search. |
+| `lawsuits` | array | Lawsuits of the company and of the partners in a single list. A lawsuit in which the company and a partner are both parties appears only once. Each item follows the [Lawsuit Schema](/en/schemas/lawsuit-object). |
+| `lawsuits[].parties[].searched` | boolean | Comes as `true` on the party that matches a searched document. The field is absent on the other parties. |
+| `partners_search` | object | Summary of the query: who was searched and what happened to each document. |
+
+### The `partners_search` object
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `registration_request_id` | string | Identifier of the registration data query used to identify the partners. |
+| `registration_status` | string | `found` when the company was located in the registry. `not_found` when it was not: in that case only the company is searched. |
+| `documents` | array | One item for the company and one for each partner in the partner list. |
+| `truncated` | boolean | Comes as `true` when the partner list has more than 1,000 partners and only the first 1,000 were considered. Otherwise the field is absent. |
+
+### The items of `partners_search.documents`
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `role` | string | `company` (the queried company), `partner` (a partner) or `owner` (the owner of a sole proprietorship). |
+| `status` | string | `searched`, `unresolved` or `privacy_restricted`. See the table below. |
+| `name` | string | Name of the partner or owner, as listed in the partner list. |
+| `search_type` | string | `cpf` or `cnpj`. A partner that is a legal entity is searched by CNPJ. |
+| `search_key` | string | The searched document, without punctuation. For a partner that was not identified, the masked document as published by Receita Federal. |
+| `request_id` | string | Identifier of the search for that document. Present only when the document was searched. |
+| `lawsuits_count` | number | How many lawsuits the search for that document found. Present only when the document was searched. |
+| `reason` | string | Why the partner was not identified. Present only with `status: "unresolved"`. |
+
+### Status of each document
+
+| `status` | What it means | Is it billed? |
+| :--- | :--- | :--- |
+| `searched` | The document was searched. `lawsuits_count` tells how many lawsuits came from it. | Yes |
+| `unresolved` | The partner is in the partner list, but it was not possible to reach their document. `reason` explains why. | No |
+| `privacy_restricted` | The partner cannot be searched due to a privacy restriction. The item carries only `role` and `status`. | No |
+
+Possible values of `reason`:
+
+| `reason` | What it means |
+| :--- | :--- |
+| `no_match` | Receita Federal publishes the partner's CPF masked and it was not possible to identify it. |
+| `ambiguous` | More than one person matches the partner, so none was searched. |
+| `timeout` | The partner identification did not finish in time. |
+| `no_document` | The partner list has no document for that partner. |
+
+### Full response example
+
+<Accordion title="See response example">
+Lawsuits are abridged. Each item of `lawsuits` follows the full [Lawsuit Schema](/en/schemas/lawsuit-object).
+
+```json
+{
+    "has_lawsuits": true,
+    "request_id": "c37cacba-41b5-4694-919f-4a937f2ea5df",
+    "lawsuits": [
+        {
+            "code": "9999999-99.9999.9.99.9999",
+            "instance": 1,
+            "name": "Empresa Exemplo LTDA X Usuário 3",
+            "tribunal_acronym": "TJSP",
+            "parties": [
+                {
+                    "main_document": "99999999000199",
+                    "name": "Empresa Exemplo LTDA",
+                    "side": "Active",
+                    "person_type": "AUTOR",
+                    "searched": true
+                },
+                {
+                    "main_document": "88888888888",
+                    "name": "Usuário 3",
+                    "side": "Passive",
+                    "person_type": "RÉU"
+                }
+            ]
+        },
+        {
+            "code": "8888888-88.8888.8.88.8888",
+            "instance": 1,
+            "name": "Usuário 4 X Usuário 1",
+            "tribunal_acronym": "TJRJ",
+            "parties": [
+                {
+                    "main_document": "77777777777",
+                    "name": "Usuário 4",
+                    "side": "Active",
+                    "person_type": "AUTOR"
+                },
+                {
+                    "main_document": "99999999999",
+                    "name": "Usuário 1",
+                    "side": "Passive",
+                    "person_type": "RÉU",
+                    "searched": true
+                }
+            ]
+        }
+    ],
+    "partners_search": {
+        "registration_request_id": "0d4f5c1e-7a52-4f0b-9c1d-2b7a6c3e9f10",
+        "registration_status": "found",
+        "documents": [
+            {
+                "role": "company",
+                "search_type": "cnpj",
+                "search_key": "99999999000199",
+                "request_id": "c37cacba-41b5-4694-919f-4a937f2ea5df",
+                "status": "searched",
+                "lawsuits_count": 1
+            },
+            {
+                "role": "partner",
+                "name": "Usuário 1",
+                "search_type": "cpf",
+                "search_key": "99999999999",
+                "request_id": "5b1e2a77-93c4-4e0a-8f6d-1c2d3e4f5a6b",
+                "status": "searched",
+                "lawsuits_count": 1
+            },
+            {
+                "role": "partner",
+                "name": "Usuário 2",
+                "search_key": "***999999**",
+                "status": "unresolved",
+                "reason": "no_match"
+            }
+        ]
+    }
+}
+```
+</Accordion>
+
+## How to tell which search each lawsuit came from
+
+In each lawsuit, look for the parties with `searched: true` and compare their `main_document` with the `search_key` of the items in `partners_search.documents`. The item's `role` tells whether the party is the company, a partner or the owner.
+
+A lawsuit in which the company and a partner are both parties comes with both parties flagged.
+
+## Billing
+
+<Warning>
+Each call with `with_partners` counts as **one registration data query**, **one historical query for the company** and **one historical query per searched partner**, as established in your contract.
+
+- Partners with `status` `unresolved` or `privacy_restricted` are not billed.
+- When the company is not located in the registry (`registration_status: "not_found"`), the registration data query and the company query are billed.
+- Billing covers the whole set. If the balance does not cover every query of the call, the call is refused with `422` and nothing is billed.
+</Warning>
+
+Each billed query has its own `request_id`: the one for the registration data query is in `partners_search.registration_request_id`, and the ones for the historical queries are in each item of `partners_search.documents`.
+
+## Limits and response time
+
+- **Response time grows with the partner list.** Companies with few partners respond in a time close to the query by document. Companies with dozens of partners, or with partners who have many lawsuits, take longer. Use a timeout of at least 60 seconds in your client.
+- **If the query does not finish in time, the response is `504`** and nothing is billed. Repeat the call.
+- **Only the first level is searched.** The direct partners of the queried company are included, not the partners of a partner that is a legal entity.
+- **For a corporation (sociedade anônima)**, the Receita Federal partner list shows directors and officers, not shareholders.
+
+## Common errors
+
+| HTTP | When it happens | How to handle |
+| :--- | :--- | :--- |
+| `400` | `with_partners` sent with a `search_type` other than `cnpj`. The error carries `WITH_PARTNERS_ONLY_ALLOWED_FOR_CNPJ`. | Send `with_partners` only on searches by CNPJ. |
+| `400` | `with_partners` is not a boolean, or `search_key` is invalid. | Validate the payload before sending. |
+| `401` | Missing or invalid API Key. | Check the `api-key` header. |
+| `422` | Billing for the set was refused, for example due to insufficient balance. Nothing is billed. | Check your balance and plan. |
+| `429` | Rate limit exceeded (180 req/min). | Implement **exponential backoff** reading `X-RateLimit-Reset`. |
+| `504` | The query did not finish in time. Nothing is billed. | Repeat the call. |
+
+## Next steps
+
+- To query **only the company** or other document types: [Hot Storage Synchronous Query](/en/cache-judit/hotstorage).
+- To see the **partner list** and the other company data: [Registration Data](/en/registration-data/registration-data).
+- Full structure of each lawsuit: [Lawsuit Schema](/en/schemas/lawsuit-object).

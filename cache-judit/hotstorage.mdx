@@ -114,6 +114,7 @@ Para iniciar a consulta síncrona, faça uma requisição `POST` enviando o docu
 | `search.search_key` | string | **Sim** | O valor a ser buscado (ex.: `"999.999.999-99"`, `"João Silva"`). |
 | `search.search_params.filter` | object | Não | Filtros estruturais (tribunal, valor, classes, partes, datas). Mesma estrutura da [consulta histórica](/requests/request-document#filtros-prévios-da-requisição-search_params-filter). |
 | `search.search_params.with_inferred_parties` | boolean | Não | Se `true`, inclui na busca os processos em que o vínculo com o documento pesquisado foi inferido pela Judit. Padrão: `false`. |
+| `with_partners` | boolean | Não | Só para `search_type: "cnpj"`. Se `true`, inclui na resposta os processos dos sócios da empresa. Veja [Consulta com sócios](/cache-judit/with-partners). |
 
 ### Inferência de Partes (`search_params.with_inferred_parties`)
 
@@ -394,6 +395,7 @@ A resposta dessa requisição será um objeto JSON com os dados retornados:
 
 ## Próximos passos
 
+- Para consultar os processos de uma **empresa e dos sócios dela** na mesma chamada: [Consulta com sócios](/cache-judit/with-partners).
 - Para **consultar um processo específico por CNJ** com dado atualizado no tribunal: [Busca Processual Assíncrona](/requests/requests) (prefira [webhook](/webhook/callbacks) a polling).
 - Para **listar e filtrar** com mais profundidade (filtros avançados, polo, classes): [Consulta Histórica por documento](/requests/request-document).
 - Para **agregação** (contagens por tribunal/área/fase): [Consulta Agrupada](/cache-judit/cache-grouped).
