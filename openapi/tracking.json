@@ -1149,9 +1149,6 @@
               "search_key": {
                 "type": "string"
               },
-              "search_name": {
-                "type": "string"
-              },
               "response_type": {
                 "anyOf": [
                   {
@@ -1200,9 +1197,6 @@
                 "type": "object",
                 "properties": {
                   "should_search_branches": {
-                    "type": "boolean"
-                  },
-                  "public_search": {
                     "type": "boolean"
                   },
                   "lawsuit_instance": {
@@ -1477,9 +1471,6 @@
           "hour_range": {
             "type": "number"
           },
-          "execution_minute": {
-            "type": "number"
-          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -1542,11 +1533,6 @@
               "step_terms"
             ]
           },
-          "execution_minute": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
           "callback_url": {
             "type": "string",
             "format": "uri"
@@ -1572,9 +1558,6 @@
                 ]
               },
               "search_key": {
-                "type": "string"
-              },
-              "search_name": {
                 "type": "string"
               },
               "response_type": {
@@ -1625,9 +1608,6 @@
                 "type": "object",
                 "properties": {
                   "should_search_branches": {
-                    "type": "boolean"
-                  },
-                  "public_search": {
                     "type": "boolean"
                   },
                   "lawsuit_instance": {
@@ -1888,9 +1868,6 @@
                     "search_key": {
                       "type": "string"
                     },
-                    "search_name": {
-                      "type": "string"
-                    },
                     "response_type": {
                       "anyOf": [
                         {
@@ -1939,9 +1916,6 @@
                       "type": "object",
                       "properties": {
                         "should_search_branches": {
-                          "type": "boolean"
-                        },
-                        "public_search": {
                           "type": "boolean"
                         },
                         "lawsuit_instance": {
@@ -2216,9 +2190,6 @@
                 "hour_range": {
                   "type": "number"
                 },
-                "execution_minute": {
-                  "type": "number"
-                },
                 "created_at": {
                   "type": "string",
                   "format": "date-time"
@@ -2293,11 +2264,6 @@
                         "step_terms"
                       ]
                     },
-                    "execution_minute": {
-                      "type": "integer",
-                      "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
-                    },
                     "callback_url": {
                       "type": "string",
                       "format": "uri"
@@ -2323,9 +2289,6 @@
                           ]
                         },
                         "search_key": {
-                          "type": "string"
-                        },
-                        "search_name": {
                           "type": "string"
                         },
                         "response_type": {
@@ -2376,9 +2339,6 @@
                           "type": "object",
                           "properties": {
                             "should_search_branches": {
-                              "type": "boolean"
-                            },
-                            "public_search": {
                               "type": "boolean"
                             },
                             "lawsuit_instance": {
@@ -2628,11 +2588,6 @@
                     "step_terms"
                   ]
                 },
-                "execution_minute": {
-                  "type": "integer",
-                  "minimum": -9007199254740991,
-                  "maximum": 9007199254740991
-                },
                 "callback_url": {
                   "type": "string",
                   "format": "uri"
@@ -2658,9 +2613,6 @@
                       ]
                     },
                     "search_key": {
-                      "type": "string"
-                    },
-                    "search_name": {
                       "type": "string"
                     },
                     "response_type": {
@@ -2711,9 +2663,6 @@
                       "type": "object",
                       "properties": {
                         "should_search_branches": {
-                          "type": "boolean"
-                        },
-                        "public_search": {
                           "type": "boolean"
                         },
                         "lawsuit_instance": {
@@ -2986,9 +2935,6 @@
               "search_key": {
                 "type": "string"
               },
-              "search_name": {
-                "type": "string"
-              },
               "response_type": {
                 "anyOf": [
                   {
@@ -3037,9 +2983,6 @@
                 "type": "object",
                 "properties": {
                   "should_search_branches": {
-                    "type": "boolean"
-                  },
-                  "public_search": {
                     "type": "boolean"
                   },
                   "lawsuit_instance": {
@@ -3314,9 +3257,6 @@
           "hour_range": {
             "type": "number"
           },
-          "execution_minute": {
-            "type": "number"
-          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -3376,9 +3316,6 @@
               "search_params": {
                 "type": "object",
                 "properties": {
-                  "public_search": {
-                    "type": "boolean"
-                  },
                   "should_search_superior_instances": {
                     "type": "boolean",
                     "nullable": true
@@ -3610,9 +3547,6 @@
               "search_key": {
                 "type": "string"
               },
-              "search_name": {
-                "type": "string"
-              },
               "response_type": {
                 "anyOf": [
                   {
@@ -3661,9 +3595,6 @@
                 "type": "object",
                 "properties": {
                   "should_search_branches": {
-                    "type": "boolean"
-                  },
-                  "public_search": {
                     "type": "boolean"
                   },
                   "lawsuit_instance": {
@@ -3938,9 +3869,6 @@
           "hour_range": {
             "type": "number"
           },
-          "execution_minute": {
-            "type": "number"
-          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -4025,9 +3953,6 @@
           },
           "lawsuit_instance": {
             "type": "number"
-          },
-          "public_search": {
-            "type": "boolean"
           },
           "plan_config_type": {
             "type": "array",
@@ -4180,9 +4105,6 @@
                     "search_key": {
                       "type": "string"
                     },
-                    "search_name": {
-                      "type": "string"
-                    },
                     "response_type": {
                       "anyOf": [
                         {
@@ -4231,9 +4153,6 @@
                       "type": "object",
                       "properties": {
                         "should_search_branches": {
-                          "type": "boolean"
-                        },
-                        "public_search": {
                           "type": "boolean"
                         },
                         "lawsuit_instance": {
@@ -4508,9 +4427,6 @@
                 "hour_range": {
                   "type": "number"
                 },
-                "execution_minute": {
-                  "type": "number"
-                },
                 "created_at": {
                   "type": "string",
                   "format": "date-time"
@@ -4630,9 +4546,6 @@
               "search_key": {
                 "type": "string"
               },
-              "search_name": {
-                "type": "string"
-              },
               "response_type": {
                 "anyOf": [
                   {
@@ -4681,9 +4594,6 @@
                 "type": "object",
                 "properties": {
                   "should_search_branches": {
-                    "type": "boolean"
-                  },
-                  "public_search": {
                     "type": "boolean"
                   },
                   "lawsuit_instance": {
@@ -4956,9 +4866,6 @@
             ]
           },
           "hour_range": {
-            "type": "number"
-          },
-          "execution_minute": {
             "type": "number"
           },
           "created_at": {
@@ -5088,9 +4995,6 @@
               "search_key": {
                 "type": "string"
               },
-              "search_name": {
-                "type": "string"
-              },
               "response_type": {
                 "anyOf": [
                   {
@@ -5139,9 +5043,6 @@
                 "type": "object",
                 "properties": {
                   "should_search_branches": {
-                    "type": "boolean"
-                  },
-                  "public_search": {
                     "type": "boolean"
                   },
                   "lawsuit_instance": {
@@ -5414,9 +5315,6 @@
             ]
           },
           "hour_range": {
-            "type": "number"
-          },
-          "execution_minute": {
             "type": "number"
           },
           "created_at": {
@@ -5519,9 +5417,6 @@
               "search_key": {
                 "type": "string"
               },
-              "search_name": {
-                "type": "string"
-              },
               "response_type": {
                 "anyOf": [
                   {
@@ -5570,9 +5465,6 @@
                 "type": "object",
                 "properties": {
                   "should_search_branches": {
-                    "type": "boolean"
-                  },
-                  "public_search": {
                     "type": "boolean"
                   },
                   "lawsuit_instance": {
@@ -5845,9 +5737,6 @@
             ]
           },
           "hour_range": {
-            "type": "number"
-          },
-          "execution_minute": {
             "type": "number"
           },
           "created_at": {
@@ -5950,9 +5839,6 @@
               "search_key": {
                 "type": "string"
               },
-              "search_name": {
-                "type": "string"
-              },
               "response_type": {
                 "anyOf": [
                   {
@@ -6001,9 +5887,6 @@
                 "type": "object",
                 "properties": {
                   "should_search_branches": {
-                    "type": "boolean"
-                  },
-                  "public_search": {
                     "type": "boolean"
                   },
                   "lawsuit_instance": {
@@ -6276,9 +6159,6 @@
             ]
           },
           "hour_range": {
-            "type": "number"
-          },
-          "execution_minute": {
             "type": "number"
           },
           "created_at": {

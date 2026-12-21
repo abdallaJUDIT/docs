@@ -327,7 +327,7 @@ A propriedade **request_id** só é criada a partir da primeira vez que o monito
 
 Para atualizar um monitoramento, você pode fazer uma solicitação PATCH para a rota [`/tracking/{monitoramento}`](/api-reference/endpoint/tracking/update), substituindo `{monitoramento}` pelo ID do monitoramento que você deseja atualizar.
 
-Esta rota aceita os seguintes campos opcionais para atualização do tracking: `notification_emails`, `callback_url` e o objeto `search.search_params` (apenas `filter`, `credential` e `public_search`). Qualquer outro campo — como `recurrence`, `tags`, `search_type` ou `search_key` — é rejeitado com erro `400`.
+Esta rota aceita os seguintes campos opcionais para atualização do tracking: `notification_emails`, `callback_url` e o objeto `search.search_params` (apenas `filter` e `credential`). Qualquer outro campo — como `recurrence`, `tags`, `search_type` ou `search_key` — é rejeitado com erro `400`.
 
 Aqui está um exemplo de como fazer isso usando curl:
 

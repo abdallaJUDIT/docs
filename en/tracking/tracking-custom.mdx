@@ -349,7 +349,7 @@ The **request_id** property is only created after the tracking has executed for 
 
 To update a tracking, you can make a PATCH request to the [`/tracking/{tracking}`](/en/api-reference/endpoint/tracking/update) route, replacing `{tracking}` with the ID of the tracking you want to update.
 
-This route accepts the following optional fields for updating the tracking: `notification_emails`, `callback_url` and the `search.search_params` object (only `filter`, `credential` and `public_search`). Any other field — such as `recurrence`, `tags`, `search_type` or `search_key` — is rejected with a `400` error.
+This route accepts the following optional fields for updating the tracking: `notification_emails`, `callback_url` and the `search.search_params` object (only `filter` and `credential`). Any other field — such as `recurrence`, `tags`, `search_type` or `search_key` — is rejected with a `400` error.
 
 Here is an example of how to do this using curl:
 
