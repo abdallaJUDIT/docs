@@ -119,6 +119,7 @@
                 "icon": "bolt",
                 "pages": [
                   "cache-judit/hotstorage",
+                  "cache-judit/with-partners",
                   "cache-judit/sync",
                   "cache-judit/count",
                   "cache-judit/cache-grouped"
@@ -411,6 +412,7 @@
                 "icon": "bolt",
                 "pages": [
                   "en/cache-judit/hotstorage",
+                  "en/cache-judit/with-partners",
                   "en/cache-judit/sync",
                   "en/cache-judit/count",
                   "en/cache-judit/cache-grouped"

@@ -1,0 +1,316 @@
+---
+title: "Buscar Processos da Empresa e dos Sócios: Consulta Síncrona com Sócios"
+sidebarTitle: "Consulta com sócios"
+description: "Consulte, em uma única chamada síncrona, os processos de uma empresa e de todos os sócios dela. Envie o CNPJ com with_partners e receba os processos consolidados, com a parte pesquisada marcada em cada um."
+keywords: ["with_partners", "sócios", "quadro societário", "QSA", "processos dos sócios", "kyc", "kyb", "due diligence", "CNPJ", "síncrona", "hot storage", "datalake"]
+icon: "users"
+---
+
+import { EndpointBadges } from '/snippets/badges.mdx';
+
+import CnpjAlphaInfo from '/snippets/cnpj-alphanumeric-pt.mdx';
+
+
+<CnpjAlphaInfo />
+
+A **Consulta com Sócios** devolve, em uma única chamada, os processos de uma empresa e os processos de cada sócio dela. Ela usa o **mesmo endpoint** da [Consulta Síncrona ao Hot Storage](/cache-judit/hotstorage), `POST /lawsuits`, com um parâmetro a mais: `with_partners: true`.
+
+<EndpointBadges auth billing="billable" flow="sync" />
+
+## Quando usar
+
+<CardGroup cols={2}>
+  <Card title="KYC e KYB" icon="id-card">
+    Avalie a exposição judicial da empresa e de quem está por trás dela no mesmo passo do onboarding.
+  </Card>
+  <Card title="Crédito e due diligence" icon="scale-balanced">
+    Veja os processos dos sócios sem montar uma consulta por pessoa do seu lado.
+  </Card>
+</CardGroup>
+
+## Como funciona
+
+<Steps>
+  <Step title="Você envia o CNPJ">
+    A requisição é a mesma da consulta por CNPJ, com `with_partners: true`.
+  </Step>
+  <Step title="A JUDIT identifica os sócios">
+    Os sócios vêm do quadro societário (QSA) da empresa na Receita Federal. Para empresário individual, o titular é pesquisado no lugar dos sócios.
+  </Step>
+  <Step title="Cada documento é pesquisado no datalake">
+    A empresa e cada sócio identificado têm seus processos buscados, com os mesmos filtros da requisição.
+  </Step>
+  <Step title="Você recebe uma resposta só">
+    Os processos voltam em uma lista única, sem repetição, e cada processo indica qual das partes foi pesquisada.
+  </Step>
+</Steps>
+
+## Passo 1: Enviar a consulta (POST)
+
+`POST https://lawsuits.production.judit.io/lawsuits`
+
+```json Consulta com sócios
+{
+    "search": {
+        "search_type": "cnpj",
+        "search_key": "99.999.999/0001-99"
+    },
+    "with_partners": true
+}
+```
+
+### Parâmetros do Payload
+
+| Parâmetro | Tipo | Obrigatório | Descrição |
+| :--- | :--- | :--- | :--- |
+| `search.search_type` | string | **Sim** | Precisa ser `"cnpj"`. A consulta com sócios não vale para os outros tipos de busca. |
+| `search.search_key` | string | **Sim** | CNPJ da empresa, com ou sem pontuação. |
+| `with_partners` | boolean | **Sim** | Envie `true` para incluir os sócios. Sem o parâmetro, a rota se comporta como a [consulta por documento](/cache-judit/hotstorage). |
+| `search.search_params.filter` | object | Não | Filtros estruturais (tribunal, valor, classes, partes, datas). Valem para a busca da empresa e para a busca de cada sócio. |
+
+### Exemplo de Requisição (POST)
+
+<CodeGroup>
+```bash cURL
+curl --request POST \
+  --url 'https://lawsuits.production.judit.io/lawsuits' \
+  --header 'Content-Type: application/json' \
+  --header 'api-key: '"$JUDIT_API_KEY" \
+  --max-time 60 \
+  --data '{
+    "search": {
+      "search_type": "cnpj",
+      "search_key": "99.999.999/0001-99"
+    },
+    "with_partners": true
+  }'
+```
+
+```python Python
+import os, requests
+
+resp = requests.post(
+    "https://lawsuits.production.judit.io/lawsuits",
+    headers={
+        "api-key": os.environ["JUDIT_API_KEY"],
+        "Content-Type": "application/json",
+    },
+    json={
+        "search": {"search_type": "cnpj", "search_key": "99.999.999/0001-99"},
+        "with_partners": True,
+    },
+    timeout=60,
+)
+resp.raise_for_status()
+data = resp.json()
+
+for document in data["partners_search"]["documents"]:
+    print(document["role"], document["status"], document.get("lawsuits_count"))
+```
+
+```javascript Node.js
+const res = await fetch("https://lawsuits.production.judit.io/lawsuits", {
+  method: "POST",
+  headers: {
+    "api-key": process.env.JUDIT_API_KEY,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    search: { search_type: "cnpj", search_key: "99.999.999/0001-99" },
+    with_partners: true,
+  }),
+  signal: AbortSignal.timeout(60_000),
+});
+const data = await res.json();
+
+for (const document of data.partners_search.documents) {
+  console.log(document.role, document.status, document.lawsuits_count);
+}
+```
+</CodeGroup>
+
+## Passo 2: Ler a resposta
+
+A resposta vem **no corpo do mesmo POST**.
+
+| Campo | Tipo | Descrição |
+| :--- | :--- | :--- |
+| `has_lawsuits` | boolean | `true` se algum processo foi encontrado, da empresa ou de um sócio. |
+| `request_id` | string | Identificador da busca da empresa. |
+| `lawsuits` | array | Processos da empresa e dos sócios em uma lista única. Um processo em que a empresa e um sócio são partes aparece uma vez só. Cada item segue o [Schema Lawsuit](/schemas/lawsuit-object). |
+| `lawsuits[].parties[].searched` | boolean | Vem `true` na parte que corresponde a um documento pesquisado. Nas demais partes o campo não aparece. |
+| `partners_search` | object | Resumo da consulta: quem foi pesquisado e o que aconteceu com cada documento. |
+
+### O objeto `partners_search`
+
+| Campo | Tipo | Descrição |
+| :--- | :--- | :--- |
+| `registration_request_id` | string | Identificador da consulta de dados cadastrais usada para identificar os sócios. |
+| `registration_status` | string | `found` quando a empresa foi localizada no cadastro. `not_found` quando não foi: nesse caso só a empresa é pesquisada. |
+| `documents` | array | Um item para a empresa e um para cada sócio do quadro societário. |
+| `truncated` | boolean | Vem `true` quando o quadro societário passa de 1.000 sócios e só os 1.000 primeiros foram considerados. Fora desse caso o campo não aparece. |
+
+### Os itens de `partners_search.documents`
+
+| Campo | Tipo | Descrição |
+| :--- | :--- | :--- |
+| `role` | string | `company` (a empresa consultada), `partner` (sócio) ou `owner` (titular de empresário individual). |
+| `status` | string | `searched`, `unresolved` ou `privacy_restricted`. Veja a tabela abaixo. |
+| `name` | string | Nome do sócio ou titular, como consta no quadro societário. |
+| `search_type` | string | `cpf` ou `cnpj`. Sócio pessoa jurídica é pesquisado por CNPJ. |
+| `search_key` | string | Documento pesquisado, sem pontuação. Em sócio não identificado, vem o documento mascarado como consta na Receita Federal. |
+| `request_id` | string | Identificador da busca desse documento. Só aparece quando o documento foi pesquisado. |
+| `lawsuits_count` | number | Quantos processos a busca desse documento encontrou. Só aparece quando o documento foi pesquisado. |
+| `reason` | string | Motivo de o sócio não ter sido identificado. Só aparece com `status: "unresolved"`. |
+
+### Status de cada documento
+
+| `status` | O que significa | É cobrado? |
+| :--- | :--- | :--- |
+| `searched` | O documento foi pesquisado. `lawsuits_count` diz quantos processos vieram dele. | Sim |
+| `unresolved` | O sócio consta no quadro societário, mas não foi possível chegar ao documento dele. O `reason` explica o motivo. | Não |
+| `privacy_restricted` | O sócio não pode ser pesquisado por restrição de privacidade. O item traz só `role` e `status`. | Não |
+
+Motivos possíveis em `reason`:
+
+| `reason` | O que significa |
+| :--- | :--- |
+| `no_match` | A Receita Federal publica o CPF do sócio mascarado e não foi possível identificá-lo. |
+| `ambiguous` | Mais de uma pessoa é compatível com o sócio, então nenhuma foi pesquisada. |
+| `timeout` | A identificação do sócio não terminou a tempo. |
+| `no_document` | O quadro societário não traz documento para esse sócio. |
+
+### Exemplo completo de resposta
+
+<Accordion title="Ver exemplo de resposta">
+Os processos estão resumidos. Cada item de `lawsuits` segue o [Schema Lawsuit](/schemas/lawsuit-object) completo.
+
+```json
+{
+    "has_lawsuits": true,
+    "request_id": "c37cacba-41b5-4694-919f-4a937f2ea5df",
+    "lawsuits": [
+        {
+            "code": "9999999-99.9999.9.99.9999",
+            "instance": 1,
+            "name": "Empresa Exemplo LTDA X Usuário 3",
+            "tribunal_acronym": "TJSP",
+            "parties": [
+                {
+                    "main_document": "99999999000199",
+                    "name": "Empresa Exemplo LTDA",
+                    "side": "Active",
+                    "person_type": "AUTOR",
+                    "searched": true
+                },
+                {
+                    "main_document": "88888888888",
+                    "name": "Usuário 3",
+                    "side": "Passive",
+                    "person_type": "RÉU"
+                }
+            ]
+        },
+        {
+            "code": "8888888-88.8888.8.88.8888",
+            "instance": 1,
+            "name": "Usuário 4 X Usuário 1",
+            "tribunal_acronym": "TJRJ",
+            "parties": [
+                {
+                    "main_document": "77777777777",
+                    "name": "Usuário 4",
+                    "side": "Active",
+                    "person_type": "AUTOR"
+                },
+                {
+                    "main_document": "99999999999",
+                    "name": "Usuário 1",
+                    "side": "Passive",
+                    "person_type": "RÉU",
+                    "searched": true
+                }
+            ]
+        }
+    ],
+    "partners_search": {
+        "registration_request_id": "0d4f5c1e-7a52-4f0b-9c1d-2b7a6c3e9f10",
+        "registration_status": "found",
+        "documents": [
+            {
+                "role": "company",
+                "search_type": "cnpj",
+                "search_key": "99999999000199",
+                "request_id": "c37cacba-41b5-4694-919f-4a937f2ea5df",
+                "status": "searched",
+                "lawsuits_count": 1
+            },
+            {
+                "role": "partner",
+                "name": "Usuário 1",
+                "search_type": "cpf",
+                "search_key": "99999999999",
+                "request_id": "5b1e2a77-93c4-4e0a-8f6d-1c2d3e4f5a6b",
+                "status": "searched",
+                "lawsuits_count": 1
+            },
+            {
+                "role": "partner",
+                "name": "Usuário 2",
+                "search_key": "***999999**",
+                "status": "unresolved",
+                "reason": "no_match"
+            }
+        ]
+    }
+}
+```
+</Accordion>
+
+## Como saber de qual pesquisa veio cada processo
+
+Em cada processo, procure as partes com `searched: true` e compare o `main_document` delas com o `search_key` dos itens de `partners_search.documents`. O `role` do item diz se a parte é a empresa, um sócio ou o titular.
+
+Um processo em que a empresa e um sócio são partes vem com as duas partes marcadas.
+
+<Warning>
+**Processos com muitas partes**
+
+A resposta traz até 100 partes por processo. Se o documento pesquisado estiver além desse limite, o processo vem na lista sem nenhuma parte marcada com `searched`. Trate a ausência da marcação como possível nesses casos.
+</Warning>
+
+## Cobrança
+
+<Warning>
+Cada chamada com `with_partners` conta como **uma consulta de dados cadastrais**, **uma consulta histórica da empresa** e **uma consulta histórica por sócio pesquisado**, conforme estabelecido em contrato.
+
+- Sócios com `status` `unresolved` ou `privacy_restricted` não são cobrados.
+- Quando a empresa não é localizada no cadastro (`registration_status: "not_found"`), a consulta de dados cadastrais e a consulta da empresa são cobradas.
+- A cobrança é do conjunto inteiro. Se o saldo não cobre todas as consultas da chamada, ela é recusada com `422` e nada é cobrado.
+</Warning>
+
+Cada consulta cobrada tem o próprio `request_id`: o da consulta de dados cadastrais está em `partners_search.registration_request_id`, e os das consultas históricas estão em cada item de `partners_search.documents`.
+
+## Limites e tempo de resposta
+
+- **O tempo de resposta cresce com o quadro societário.** Empresas com poucos sócios respondem em tempo próximo ao da consulta por documento. Empresas com dezenas de sócios, ou com sócios que têm muitos processos, levam mais tempo. Use um timeout de pelo menos 60 segundos no seu cliente.
+- **Se a consulta não termina a tempo, a resposta é `504`** e nada é cobrado. Repita a chamada.
+- **Só o primeiro nível é pesquisado.** Entram os sócios diretos da empresa consultada, não os sócios de um sócio pessoa jurídica.
+- **Em sociedade anônima**, o quadro societário da Receita Federal lista diretores e administradores, não os acionistas.
+
+## Erros comuns
+
+| HTTP | Quando acontece | Como tratar |
+| :--- | :--- | :--- |
+| `400` | `with_partners` enviado com `search_type` diferente de `cnpj`. O erro traz `WITH_PARTNERS_ONLY_ALLOWED_FOR_CNPJ`. | Enviar `with_partners` só em buscas por CNPJ. |
+| `400` | `with_partners` não é booleano, ou `search_key` inválido. | Validar o payload antes de enviar. |
+| `401` | API Key ausente ou inválida. | Conferir o header `api-key`. |
+| `422` | A cobrança do conjunto foi recusada, por exemplo por saldo insuficiente. Nada é cobrado. | Conferir o saldo e o plano contratado. |
+| `429` | Rate limit excedido (180 req/min). | Implementar **exponential backoff** lendo `X-RateLimit-Reset`. |
+| `504` | A consulta não terminou a tempo. Nada é cobrado. | Repetir a chamada. |
+
+## Próximos passos
+
+- Para consultar **só a empresa** ou outros tipos de documento: [Consulta Síncrona ao Hot Storage](/cache-judit/hotstorage).
+- Para ver o **quadro societário** e os demais dados da empresa: [Dados Cadastrais](/registration-data/registration-data).
+- Estrutura completa de cada processo: [Schema Lawsuit](/schemas/lawsuit-object).
