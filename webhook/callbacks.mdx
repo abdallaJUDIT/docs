@@ -160,7 +160,7 @@ Todo webhook é enviado com `event_type: "response_created"` — tanto em consul
 
 | `response_type` | Quando chega | `response_data` |
 | --- | --- | --- |
-| `application_info` | **Fim do fluxo** da requisição (`code: 600`) ou aviso de monitoramento pausado (`code: 700` a `703`) | `{ "code", "message" }` |
+| `application_info` | **Fim do fluxo** da requisição (`code: 600`) ou aviso de monitoramento pausado (`code: 700` a `703`) ou reativado (`code: 705`) | `{ "code", "message" }` |
 | `application_error` | Falha na consulta ou requisição expirada | `{ "code", "message", "details" }` |
 
 Exemplo do aviso de finalização:
@@ -233,7 +233,13 @@ Quando um monitoramento é pausado automaticamente, o `callback_url` recebe uma 
 }
 ```
 
-Para reativar, compre créditos adicionais e chame `POST /tracking/{monitoramento}/resume`. Veja [Pausa automática por teto de consumo ou saldo](/tracking/tracking#pausa-automática-por-teto-de-consumo-ou-saldo).
+Quando a empresa volta a ter saldo (compra de créditos, pagamento de assinatura, concessão de créditos, mudança de plano, virada do mês no pós-pago ou reabilitação por fatura paga), os monitoramentos pausados por teto de consumo ou saldo (`700` e `701`) no ciclo atual ou no anterior são reativados automaticamente, do mais antigo para o mais novo, enquanto couberem no saldo. Cada um recebe:
+
+| code | message |
+| --- | --- |
+| `705` | `TRACKING_RESUMED_BY_BILLING` |
+
+Os demais continuam pausados. Para reativar um deles, compre créditos adicionais e chame `POST /tracking/{monitoramento}/resume`. Veja [Pausa automática por teto de consumo ou saldo](/tracking/tracking#pausa-automática-por-teto-de-consumo-ou-saldo).
 
 ## `cached_response`: lendo as duas entregas
 

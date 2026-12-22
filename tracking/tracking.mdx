@@ -1304,7 +1304,11 @@ Valores de `tags.pause_reason`:
 Só os tipos cobrados por item são pausados pelo teto ou pelo saldo: monitoramento de documento, de documento público, de comunicação e personalizado. Os demais tipos continuam rodando.
 </Note>
 
-A reativação é manual: compre créditos adicionais e chame a rota [`/tracking/{monitoramento}/resume`](/api-reference/endpoint/tracking/resume) de cada monitoramento pausado. Ao reativar, o `tags.pause_reason` é removido. Para listar os pausados, use `GET /tracking?status=paused`.
+Quando a empresa volta a ter saldo, os monitoramentos pausados por `USER_REACHED_PLAN_MAX_CONSUMPTION` ou `USER_HAS_INSUFFICIENT_CREDITS` no ciclo atual ou no anterior são reativados automaticamente, do mais antigo para o mais novo, enquanto couberem no saldo. Cada um envia o callback `705` `TRACKING_RESUMED_BY_BILLING`, e os contatos recebem um email com a lista dos reativados.
+
+Para que um monitoramento pausado assim não volte sozinho, chame a rota [`/tracking/{monitoramento}/pause`](/api-reference/endpoint/tracking/pause): ele continua pausado, o `tags.pause_reason` é removido e só volta quando você o reativar.
+
+Os demais são reativados manualmente: compre créditos adicionais e chame a rota [`/tracking/{monitoramento}/resume`](/api-reference/endpoint/tracking/resume) de cada monitoramento pausado. Ao reativar, o `tags.pause_reason` é removido. Para listar os pausados, use `GET /tracking?status=paused`.
 
 ## Reativando um Monitoramento
 
