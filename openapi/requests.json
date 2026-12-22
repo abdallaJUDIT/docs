@@ -3693,9 +3693,6 @@
               "search_key": {
                 "type": "string"
               },
-              "search_name": {
-                "type": "string"
-              },
               "response_type": {
                 "anyOf": [
                   {
@@ -3744,9 +3741,6 @@
                 "type": "object",
                 "properties": {
                   "should_search_branches": {
-                    "type": "boolean"
-                  },
-                  "public_search": {
                     "type": "boolean"
                   },
                   "lawsuit_instance": {
@@ -4114,9 +4108,6 @@
               "search_key": {
                 "type": "string"
               },
-              "search_name": {
-                "type": "string"
-              },
               "response_type": {
                 "anyOf": [
                   {
@@ -4165,9 +4156,6 @@
                 "type": "object",
                 "properties": {
                   "should_search_branches": {
-                    "type": "boolean"
-                  },
-                  "public_search": {
                     "type": "boolean"
                   },
                   "lawsuit_instance": {
@@ -4493,9 +4481,6 @@
           "should_search_branches": {
             "type": "boolean"
           },
-          "public_search": {
-            "type": "boolean"
-          },
           "customer_key": {
             "type": "array",
             "items": {
@@ -4641,9 +4626,6 @@
                     "search_key": {
                       "type": "string"
                     },
-                    "search_name": {
-                      "type": "string"
-                    },
                     "response_type": {
                       "anyOf": [
                         {
@@ -4692,9 +4674,6 @@
                       "type": "object",
                       "properties": {
                         "should_search_branches": {
-                          "type": "boolean"
-                        },
-                        "public_search": {
                           "type": "boolean"
                         },
                         "lawsuit_instance": {
@@ -5122,9 +5101,6 @@
               "search_key": {
                 "type": "string"
               },
-              "search_name": {
-                "type": "string"
-              },
               "response_type": {
                 "anyOf": [
                   {
@@ -5173,9 +5149,6 @@
                 "type": "object",
                 "properties": {
                   "should_search_branches": {
-                    "type": "boolean"
-                  },
-                  "public_search": {
                     "type": "boolean"
                   },
                   "lawsuit_instance": {

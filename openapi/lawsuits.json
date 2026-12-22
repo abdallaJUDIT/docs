@@ -3410,9 +3410,6 @@
               "search_key": {
                 "type": "string"
               },
-              "search_name": {
-                "type": "string"
-              },
               "response_type": {
                 "default": "lawsuits",
                 "anyOf": [
@@ -3693,9 +3690,6 @@
                 ]
               },
               "search_key": {
-                "type": "string"
-              },
-              "search_name": {
                 "type": "string"
               },
               "response_type": {
@@ -4207,9 +4201,6 @@
                 ]
               },
               "search_key": {
-                "type": "string"
-              },
-              "search_name": {
                 "type": "string"
               },
               "response_type": {
@@ -6176,9 +6167,6 @@
               "search_key": {
                 "type": "string"
               },
-              "search_name": {
-                "type": "string"
-              },
               "response_type": {
                 "default": "lawsuits",
                 "anyOf": [
@@ -6466,9 +6454,6 @@
                 ]
               },
               "search_key": {
-                "type": "string"
-              },
-              "search_name": {
                 "type": "string"
               },
               "response_type": {
@@ -7032,9 +7017,6 @@
                 ]
               },
               "search_key": {
-                "type": "string"
-              },
-              "search_name": {
                 "type": "string"
               },
               "response_type": {
