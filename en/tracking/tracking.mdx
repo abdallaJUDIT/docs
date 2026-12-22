@@ -1301,7 +1301,11 @@ When your company reaches its consumption cap (`max_consumption`) or runs out of
 Only types billed per item are paused by the cap or the balance: document, public document, communication and custom trackings. All other types keep running.
 </Note>
 
-Reactivation is manual: buy additional credits and call the [`/tracking/{tracking}/resume`](/en/api-reference/endpoint/tracking/resume) route for each paused tracking. On resume, `tags.pause_reason` is removed. To list paused trackings, use `GET /tracking?status=paused`.
+When the company has balance again, trackings paused by `USER_REACHED_PLAN_MAX_CONSUMPTION` or `USER_HAS_INSUFFICIENT_CREDITS` in the current or previous cycle resume automatically, oldest first, as long as the balance covers them. Each one sends the `705` `TRACKING_RESUMED_BY_BILLING` callback, and the contacts receive an email listing the resumed trackings.
+
+To keep a tracking paused this way from coming back on its own, call the [`/tracking/{tracking}/pause`](/en/api-reference/endpoint/tracking/pause) route: it stays paused, `tags.pause_reason` is removed and it only runs again when you resume it.
+
+The others are resumed manually: buy additional credits and call the [`/tracking/{tracking}/resume`](/en/api-reference/endpoint/tracking/resume) route for each paused tracking. On resume, `tags.pause_reason` is removed. To list paused trackings, use `GET /tracking?status=paused`.
 
 ## Resuming a tracking
 
